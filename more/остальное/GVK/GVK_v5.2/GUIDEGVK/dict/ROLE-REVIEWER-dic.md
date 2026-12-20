@@ -1,5 +1,5 @@
 ---
-id: DICT-ROLE-REVIEW
+id: ROLE-REVIEWER-dic
 file: ROLE-REVIEWER.dict.md
 etymology: ROLE-REVIEWER = словарь уровня роли для REVIEWER.
 desc: Сжатые служебные фразы: код %«rN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-ROLE-REVIEW
 ---
 
 %r1 вердикт ПРИНЯТО: соответствие ТЗ, границы пакета и зелёность подтверждены

@@ -1,5 +1,5 @@
 ---
-id: ROLE-CLOSER
+id: ROLE_CLOSER
 file: ROLE_CLOSER.md
 etymology: ROLE-CLOSER = роль протокола GVK v5, механика перенесена из v4.3.
 desc: Закрывающий: условия, порядок слияния, тесты, README, атрибуция, уборка, FINAL, релиз по СОРЕЛ.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, роль]
 O: практический
 T: активен, v5.2
+alias: ROLE-CLOSER
 ---
 
 ### ROLE_CLOSER.md — ЗАКРЫВАЮЩИЙ

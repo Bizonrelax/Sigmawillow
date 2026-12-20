@@ -1,5 +1,5 @@
 ---
-id: GVK-FMT
+id: FORMATS
 file: FORMATS.md
 etymology: FORMATS = форматы файлов состояния и контрактов GVK.
 desc: Каталоги GVK/ и REPORT/, шапка md+, таблицы файлов, машиночитаемые контракты JSON, адаптер совместимости с v4.3, правила атомарной записи.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, json, mdplus]
 O: практический
 T: активен, v5.2
+alias: GVK-FMT
 ---
 
 ### FORMATS.md — ФОРМАТЫ ФАЙЛОВ

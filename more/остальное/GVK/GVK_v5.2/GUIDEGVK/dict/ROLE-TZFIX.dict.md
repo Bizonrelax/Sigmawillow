@@ -1,5 +1,5 @@
 ---
-id: DICT-ROLE-TZFIX
+id: ROLE-TZFIX.dict
 file: ROLE-TZFIX.dict.md
 etymology: ROLE-TZFIX = словарь уровня роли для TZFIX.
 desc: Сжатые служебные фразы: код %«xN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-ROLE-TZFIX
 ---
 
 %x1 стоп снят, ревизия добавлена, затронутые фрагменты возвращены в свободен

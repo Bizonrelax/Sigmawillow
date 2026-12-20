@@ -1,5 +1,5 @@
 ---
-id: ROLE-OBSERVER
+id: ROLE_OBSERVER
 file: ROLE_OBSERVER.md
 etymology: OBSERVER = наблюдатель, роль только для чтения.
 desc: Сводка состояния роя по рычагу ТОЛЬКО ОТЧЁТ и таблица рычагов по ПАМЯТКА; ни одной записи в репозиторий.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, отчёт]
 O: практический
 T: активен, v5.2
+alias: ROLE-OBSERVER
 ---
 
 ### ROLE_OBSERVER.md — НАБЛЮДАТЕЛЬ

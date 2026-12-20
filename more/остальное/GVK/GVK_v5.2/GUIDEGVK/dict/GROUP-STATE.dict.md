@@ -1,5 +1,5 @@
 ---
-id: DICT-GRP-STATE
+id: GROUP-STATE.dict
 file: GROUP-STATE.dict.md
 etymology: GROUP-STATE = словарь уровня группы для FIRST, COMPLIANCE, TZFIX, WISH, TERMINATOR.
 desc: Сжатые служебные фразы: код %«sN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-GRP-STATE
 ---
 
 %s1 ревизия добавлена в STAGES.md, этап не изменён

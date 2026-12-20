@@ -1,5 +1,5 @@
 ---
-id: DICT-ROLE-CLOSER
+id: ROLE-CLOSER.dict
 file: ROLE-CLOSER.dict.md
 etymology: ROLE-CLOSER = словарь уровня роли для CLOSER.
 desc: Сжатые служебные фразы: код %«lN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-ROLE-CLOSER
 ---
 
 %l1 слияние подтверждено появлением файлов пакета в main

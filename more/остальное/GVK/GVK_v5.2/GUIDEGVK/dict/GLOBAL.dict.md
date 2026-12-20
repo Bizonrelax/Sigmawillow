@@ -1,5 +1,5 @@
 ---
-id: DICT-GLOBAL
+id: GLOBAL.dict
 file: GLOBAL.dict.md
 etymology: GLOBAL = словарь уровня общего для все роли.
 desc: Сжатые служебные фразы: код %«gN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-GLOBAL
 ---
 
 %g1 протокол не получен, записей не делать, отчёт и выход

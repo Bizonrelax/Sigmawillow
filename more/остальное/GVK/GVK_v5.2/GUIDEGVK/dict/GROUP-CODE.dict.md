@@ -1,5 +1,5 @@
 ---
-id: DICT-GRP-CODE
+id: GROUP-CODE.dict
 file: GROUP-CODE.dict.md
 etymology: GROUP-CODE = словарь уровня группы для DEV, CLEANER, FIRST, CLOSER, FIREFIGHTER.
 desc: Сжатые служебные фразы: код %«kN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-GRP-CODE
 ---
 
 %k1 mvn -B -ntp verify → Failures: 0, Errors: 0

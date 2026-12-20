@@ -1,5 +1,5 @@
 ---
-id: DICT-GRP-TEST
+id: GROUP-TEST.dict
 file: GROUP-TEST.dict.md
 etymology: GROUP-TEST = словарь уровня группы для REVIEWER, PLANNER_TEST, TESTER.
 desc: Сжатые служебные фразы: код %«tN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-GRP-TEST
 ---
 
 %t1 проверка по ревизии ТЗ из отчёта фрагмента, не по текущей редакции

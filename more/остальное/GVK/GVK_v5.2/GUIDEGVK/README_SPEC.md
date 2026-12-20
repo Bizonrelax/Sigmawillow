@@ -1,5 +1,5 @@
 ---
-id: README-SPEC
+id: README_SPEC
 file: README_SPEC.md
 etymology: README-SPEC = модуль протокола GVK v5, перенесён из v4.3 без потери правил.
 desc: Структура, паритет EN/RU, разметка и проверка README при закрытии ТЗ.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, readme, установка]
 O: практический
 T: активен, v5.2
+alias: README-SPEC
 ---
 
 Загружается только ролью, которой нужен. Ссылки вида C5, W8, D4, A5 — на COMMON.md, WORK.md и соседние модули.

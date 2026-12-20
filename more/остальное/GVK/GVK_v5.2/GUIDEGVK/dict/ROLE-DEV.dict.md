@@ -1,5 +1,5 @@
 ---
-id: DICT-ROLE-DEV
+id: ROLE-DEV.dict
 file: ROLE-DEV.dict.md
 etymology: ROLE-DEV = словарь уровня роли для DEV.
 desc: Сжатые служебные фразы: код %«dN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-ROLE-DEV
 ---
 
 %d1 фрагмент взят атомарно, аренда продлена, работа с последнего зелёного

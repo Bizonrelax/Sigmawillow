@@ -1,5 +1,5 @@
 ---
-id: ROLE-FIREFIGHTER
+id: ROLE_FIREFIGHTER
 file: ROLE_FIREFIGHTER.md
 etymology: FIREFIGHTER = бот-пожарник, приводит в порядок заброшенный репозиторий.
 desc: Поиск документации, сверка кода и документов, правило «код важнее устаревшего документа», новый полный план, уборка мусора в отдельной ветке.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, наследие, план]
 O: практический
 T: активен, v5.2
+alias: ROLE-FIREFIGHTER
 ---
 
 ### ROLE_FIREFIGHTER.md — ПОЖАРНИК

@@ -1,5 +1,5 @@
 ---
-id: DICT-ROLE-WISH
+id: ROLE-WISH.dict
 file: ROLE-WISH.dict.md
 etymology: ROLE-WISH = словарь уровня роли для WISH.
 desc: Сжатые служебные фразы: код %«wN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-ROLE-WISH
 ---
 
 %w1 желание выполнимо частично: варианты вынесены на решение владельца

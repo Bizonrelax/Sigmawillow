@@ -1,5 +1,5 @@
 ---
-id: ROLE-TZFIX
+id: ROLE_TZFIX
 file: ROLE_TZFIX.md
 etymology: ROLE-TZFIX = роль протокола GVK v5, механика перенесена из v4.3.
 desc: Правщик ТЗ: захват лечения, проверка доказательства, минимальная правка, снятие стопа.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, роль]
 O: практический
 T: активен, v5.2
+alias: ROLE-TZFIX
 ---
 
 ### ROLE_TZFIX.md — ПРАВЩИК ТЗ

@@ -1,5 +1,5 @@
 ---
-id: DICT-ROLE-CLEANER
+id: ROLE-CLEANER.dict
 file: ROLE-CLEANER.dict.md
 etymology: ROLE-CLEANER = словарь уровня роли для CLEANER.
 desc: Сжатые служебные фразы: код %«cN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-ROLE-CLEANER
 ---
 
 %c1 дефект закрыт, fixed_sha записан, cycles увеличен

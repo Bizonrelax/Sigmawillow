@@ -124,7 +124,13 @@ def collect_numbers(paths_with_text):
                     % (mh.group(0), mfile.group(0)))
     for pref, d in nums.items():
         for num, locs in sorted(d.items()):
+            carriers = [l[0] for l in locs if l[1] == "file"]
             files = {l[0] for l in locs}
+            # номер в заголовке другого файла — это отсылка/реестр, если есть
+            # единственный файл-носитель с таким именем
+            if len(carriers) == 1 and all(l[1].startswith("heading") or l[1] == "file" for l in locs):
+                files = set(carriers) | {l[0] for l in locs if l[1] == "file"}
+                files = {f for f in files if f in carriers}
             if len(files) > 1:
                 add("B", "(сводка)", "дубль номера %s в файлах: %s"
                     % (num, ", ".join(sorted(files))))
@@ -135,13 +141,33 @@ def collect_numbers(paths_with_text):
 # (файл-носитель внутри W, регэксп строки определения)
 DEF_SOURCES = [
     ("SCHEMA.md", re.compile(r"^(ПР\d+)\.")),
+    ("DICT.md", re.compile(r"^\*\*(Т\d+)\.")),
     ("DICT.md", re.compile(r"\*\*(Т\d+)\.")),
-    ("Щит v0.1.md", re.compile(r"^#+\s*(Щ\d+)")),
-    ("Механизмы v0.1.md", re.compile(r"^#+\s*(К\d+)")),
-    ("Болезни v0.1.md", re.compile(r"^#+\s*(Б\d+)")),
-    ("SOURCES.md", re.compile(r"^(S\d+)[.:]")),
+    ("Щит.md", re.compile(r"^#+\s*(Щ\d+)")),
+    ("Механизмы.md", re.compile(r"^#+\s*(К\d+)")),
+    ("Болезни.md", re.compile(r"^#+\s*(Б\d+)")),
+    ("Доказательства.md", re.compile(r"^\|\s*(S\d+)\s*\|")),
     ("Напитки v0.1.md", re.compile(r"^#+\s*(Н\d+)")),
 ]
+
+
+RANGE_RE = re.compile(r"(ПР|Л|Н|К|Б|Щ|S|Т)(\d+)\s*[–—…-]\s*\1?(\d+)(?![0-9])")
+
+
+def expand_ranges(text):
+    out = set()
+    for m in RANGE_RE.finditer(text):
+        p = m.group(1)
+        try:
+            a, b = int(m.group(2)), int(m.group(3))
+        except ValueError:
+            continue
+        w1, w2 = len(m.group(2)), len(m.group(3))
+        w = max(w1, w2)
+        for k in range(min(a, b), max(a, b) + 1):
+            out.add("%s%0*d" % (p, w if w1 == w2 else w, k))
+            out.add("%s%d" % (p, k))
+    return out
 
 
 def registry_known():
@@ -154,7 +180,14 @@ def registry_known():
             base = os.path.splitext(f)[0]
             if TAG_RE.fullmatch(base):
                 known.add(base)
-    # 2) строки определений в носителях
+    # 2) диапазоны вида "Н01–Н40" в реестрах папки война/
+    for dirpath, dirnames, filenames in os.walk(W):
+        for f in filenames:
+            if f.endswith(".md"):
+                txt = read(os.path.join(dirpath, f))
+                if txt:
+                    known |= expand_ranges(txt)
+    # 3) строки определений в носителях
     for fname, pat in DEF_SOURCES:
         p = os.path.join(W, fname)
         if os.path.isfile(p):

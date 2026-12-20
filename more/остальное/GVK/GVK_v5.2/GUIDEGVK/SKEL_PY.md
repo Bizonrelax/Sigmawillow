@@ -1,5 +1,5 @@
 ---
-id: GVK-SKEL-PY
+id: SKEL_PY
 file: SKEL_PY.md
 etymology: SKEL_PY = каркас своего стека; грузится только тот, кто работает на этом стеке.
 desc: Каркас python: структура пакета, requirements с точными пинами, pyproject.toml, PyInstaller --onedir, workflow python.yml с проверкой переносимости на windows-latest, ловушки Anaconda и PyQt.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, каркас, ci, python]
 O: практический
 T: активен, v5.2
+alias: GVK-SKEL-PY
 ---
 
 ### SKEL_PY.md — КАРКАС СТЕКА PYTHON

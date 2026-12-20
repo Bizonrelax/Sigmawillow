@@ -1,5 +1,5 @@
 ---
-id: DICT-ROLE-COMPLI
+id: ROLE-COMPLIANCE-d
 file: ROLE-COMPLIANCE.dict.md
 etymology: ROLE-COMPLIANCE = словарь уровня роли для COMPLIANCE.
 desc: Сжатые служебные фразы: код %«aN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-ROLE-COMPLI
 ---
 
 %a1 лицензии зависимостей проверены, блокирующих флагов нет

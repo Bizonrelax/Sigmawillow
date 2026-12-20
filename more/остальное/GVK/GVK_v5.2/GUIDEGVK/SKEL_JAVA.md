@@ -1,5 +1,5 @@
 ---
-id: GVK-SKEL-JAVA
+id: SKEL_JAVA
 file: SKEL_JAVA.md
 etymology: SKEL_JAVA = каркас своего стека; грузится только тот, кто работает на этом стеке.
 desc: Каркас java: pom.xml с пинами, workflow maven.yml с jpackage app-image и Windows-ZIP, проверка каркаса, лицензионные ловушки JDK.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, каркас, ci, java]
 O: практический
 T: активен, v5.2
+alias: GVK-SKEL-JAVA
 ---
 
 ### SKEL_JAVA.md — КАРКАС СТЕКА JAVA

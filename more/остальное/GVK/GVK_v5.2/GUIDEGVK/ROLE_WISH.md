@@ -1,5 +1,5 @@
 ---
-id: ROLE-WISH
+id: ROLE_WISH
 file: ROLE_WISH.md
 etymology: ROLE-WISH = роль протокола GVK v5, механика перенесена из v4.3.
 desc: Желание владельца: оценка выполнимости, CHANGE, правка ТЗ и плана, защита от циклов.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, роль]
 O: практический
 T: активен, v5.2
+alias: ROLE-WISH
 ---
 
 ### ROLE_WISH.md — КОДЕР ЖЕЛАНИЯ

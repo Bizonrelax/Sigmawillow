@@ -1,5 +1,5 @@
 ---
-id: DICT-ROLE-PLANNER
+id: ROLE-PLANNER_TEST
 file: ROLE-PLANNER_TEST.dict.md
 etymology: ROLE-PLANNER_TEST = словарь уровня роли для PLANNER_TEST.
 desc: Сжатые служебные фразы: код %«pN» → фраза; только зоны remaining/remarks/symptom/note/detail/proof.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, сжатие, словарь]
 O: практический
 T: активен, v5.2
+alias: DICT-ROLE-PLANNER
 ---
 
 %p1 требование не покрыто: только Windows-GUI, среда недоступна

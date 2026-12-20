@@ -1,5 +1,5 @@
 ---
-id: GVK-SKEL-OTHER
+id: SKEL_OTHER
 file: SKEL_OTHER.md
 etymology: SKEL_OTHER = каркас своего стека; грузится только тот, кто работает на этом стеке.
 desc: Каркас прочих стеков: команды готовности и упаковки под Windows 11 для .NET, Go, Rust, Node.js, C и C++, ловушки trimming, MinGW и VC++ Redistributable.
@@ -9,6 +9,7 @@ Q: полный
 N: [gvk, каркас, ci, прочие стеки]
 O: практический
 T: активен, v5.2
+alias: GVK-SKEL-OTHER
 ---
 
 ### SKEL_OTHER.md — КАРКАС СТЕКА ПРОЧИЕ СТЕКИ
