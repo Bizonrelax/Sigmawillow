@@ -122,13 +122,95 @@ def collect_numbers(paths_with_text):
     return nums
 
 
-def card_numbers(nums):
-    known = set()
-    for d in nums.values():
-        for num, locs in d.items():
-            if any(l[1] == "file" for l in locs):
-                known.add(num)
+W = os.path.join(ROOT, "more", "остальное", "токсикология", "алкоголь", "война")
+
+# Номера карточек определяются по фактическим файлам/разделам (Цикл 2).
+# Типы: id -> путь к носителю. Пустая строка пути => карточки нет.
+CARD_SOURCES = {
+    "Л": ("legends", r"(?:###|#+)\s*(?:⟨)?(Л\d+)(?:⟩)?"),   # файлы legends/Л*.md + заголовки
+    "Т": ("DICT.md", r"\*\*(Т\d+)\."),
+    "ПР": ("SCHEMA.md", r"^(ПР\d+)\."),
+    "Щ": ("Щит v0.1.md", r"^#+\s*(Щ\d+)"),
+    "К": ("Механизмы v0.1.md", r"^#+\s*(К\d+)"),
+    "Б": ("Болезни v0.1.md", r"^#+\s*(Б\d+)"),
+    "Н": ("drinks", r"^#+\s*(Н\d+)"),          # папки drinks/ нет -> пусто
+    "S": ("SOURCES.md", r"(?m)^(S\d+)[.:]"),   # SOURCES.md нет -> пусто
+}
+
+
+def registry_known():
+    """Номера карточек из фактических файлов-носителей."""
+    known = {}
+    for pref, (carrier, pat) in CARD_SOURCES.items():
+        p = os.path.join(W, carrier)
+        ids = set()
+        if os.path.isdir(p):
+            for fn in os.listdir(p):
+                m = re.fullmatch(pref + r"\d+", os.path.splitext(fn)[0])
+                if m:
+                    ids.add(m.group(0))
+        elif os.path.isfile(p):
+            txt = open(p, encoding="utf-8", errors="replace").read()
+            ids = set(re.findall(pat, txt))
+        else:
+            # носитель не создан: допустимы только одноимённые файлы в префиксной папке
+            pass
+        known[pref] = ids
     return known
+
+
+def check_registry_tsv(known):
+    """C4: структура data/*.tsv + отсылки ссылаются на реестр."""
+    allids = set().union(*known.values()) if known else set()
+    tsvs = ["INDEX.tsv", "cards.tsv", "links.tsv"]
+    n = 0
+    for fn in tsvs:
+        p = os.path.join(ROOT, "data", fn)
+        if not os.path.isfile(p):
+            add("C", "data/" + fn, "реестр отсутствует")
+            continue
+        n += 1
+        with open(p, encoding="utf-8", errors="replace") as fh:
+            rows = [ln.rstrip("\n") for ln in fh]
+        if not rows:
+            add("C", "data/" + fn, "пустой файл")
+            continue
+        header = rows[0].split("\t")
+        ncols = len(header)
+        if "\t" not in rows[0]:
+            add("C", "data/" + fn, "нет табуляции в заголовках")
+        try:
+            idcol = [i for i, h in enumerate(header) if h.strip().lower() == "id"][0]
+        except IndexError:
+            idcol = None
+        seen = {}
+        for ln_no, row in enumerate(rows[1:], 2):
+            cells = row.split("\t")
+            if len(cells) != ncols:
+                add("C", "data/" + fn, "стр. %d: %d колонок вместо %d" % (ln_no, len(cells), ncols))
+                continue
+            if idcol is not None:
+                vid = cells[idcol].strip()
+                if not vid:
+                    add("C", "data/" + fn, "стр. %d: пустой id" % ln_no)
+                elif vid in seen:
+                    add("C", "data/" + fn, "стр. %d: дубликат id '%s'" % (ln_no, vid))
+                else:
+                    seen[vid] = ln_no
+            for ci, h in enumerate(header):
+                if h.strip().lower() in ("path", "file"):
+                    val = cells[ci].strip()
+                    if val and not os.path.exists(os.path.join(ROOT, val)):
+                        add("C", "data/" + fn, "стр. %d: путь не существует: %s" % (ln_no, val))
+        if fn == "links.tsv":
+            for ln_no, row in enumerate(rows[1:], 2):
+                cells = row.split("\t")
+                if len(cells) != ncols:
+                    continue
+                for cid in (cells[0].strip(), cells[1].strip()):
+                    if cid and cid not in allids:
+                        add("C", "data/links.tsv", "стр. %d: ссылка на отсутствующую карточку %s" % (ln_no, cid))
+    return n
 
 
 # ---------- C: ссылки и tsv ----------
@@ -230,9 +312,10 @@ def main():
         check_e(p, t)
 
     nums = collect_numbers(texts)
-    known = card_numbers(nums)
+    reg = registry_known()
+    known = set().union(*reg.values()) if reg else set()
     check_links(texts, known)
-    ntsv = check_tsv()
+    ntsv = check_tsv() + check_registry_tsv(reg)
 
     print("Отчёт диагностики: %s" % ROOT)
     print("Проверено .md: %d, .tsv: %d" % (len(texts), ntsv))
