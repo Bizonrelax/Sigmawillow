@@ -86,6 +86,8 @@ def check_a(path, text):
             if f not in fields:
                 add("A", r, "front matter: нет поля '%s'" % f)
         fid = fields.get("id", "")
+        if not fid and fields.get("file"):
+            fid = os.path.splitext(os.path.basename(fields["file"]))[0]
         if fid and fid != base:
             add("A", r, "id ('%s') != имя файла ('%s')" % (fid, base))
     if len(base) > 17:
@@ -114,7 +116,16 @@ def collect_numbers(paths_with_text):
                 in_code = not in_code
                 continue
             if not in_code and ln.startswith("#"):
+                # только заголовки-носители: ### К6. Название (номер + точка/пробел);
+                # "### 6.1 ... (К8, К6)" — отсылка в реестре, не носитель
+                hm = re.match(r"^#{1,3}\s+(?:[0-9][0-9.]*\s+)?(ПР|Л|Н|К|Б|Щ|S|Т)\d+[.\s]", ln)
+                if not hm:
+                    continue
                 for m in NUM_RE.finditer(ln):
+                    # "GVK-S2" и т.п. — чужой префикс, не карточка папки война/
+                    s = m.start()
+                    if s > 0 and (ln[s - 1].isalnum() or ln[s - 1] in "-_"):
+                        continue
                     nums[m.group(1)].setdefault(m.group(0), []).append((r, "heading:%d" % n))
         if mfile:
             head = next((ln for ln in text.splitlines() if ln.startswith("# ")), "")
@@ -210,8 +221,13 @@ def check_links(paths_with_text, allids):
                 continue
             if in_code:
                 continue
-            for m in NUM_RE.finditer(ln):
+            ln_noranges = RANGE_RE.sub("", ln)
+            for m in NUM_RE.finditer(ln_noranges):
                 tag = m.group(0)
+                # "GVK-S2" и т.п. — чужой префикс, не отсылка на карточку война/
+                s = m.start()
+                if s > 0 and (ln[s - 1].isalnum() or ln[s - 1] in "-_"):
+                    continue
                 if tag not in allids:
                     add("C", r, "стр. %d: отсылка на несуществующий номер %s" % (n, tag))
 
