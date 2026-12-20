@@ -1,17 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Диагностика репозитория (Цикл 1). Только stdlib.
-Запуск: python3 tools/check.py > data/check_report.txt
+"""Диагностика репозитория (Цикл 1; правка метода C — Цикл 2, по разрешению хозяина).
+Только stdlib. Запуск: python3 tools/check.py > data/check_report.txt
 Нарушения — это данные, а не ошибка: скрипт всегда завершается успешно.
+
+C: карточка считается существующей, если номер объявлен в фактическом
+носителе (строка определения/заголовок) ИЛИ является именем файла .md.
+Форматы объявлений (из фактических файлов папки война/):
+  ПР — SCHEMA.md: строки вида "ПРNN."
+  Т  — DICT.md:   строки вида "**ТNN."
+  Щ  — Щит v0.1.md: заголовки "### ЩN"
+  К  — Механизмы v0.1.md: заголовки "### КN."
+  Б  — Болезни v0.1.md: заголовки "### БN"
+  Л  — файлы legends/ЛNNN.md
+  Н  — файл(ы) drinks/НN.md или заголовки "НN" (носителя нет -> пусто)
+  S  — SOURCES.md "SNN:" или файлы SNN.md (носителя нет -> пусто)
 """
 import os
 import re
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W = os.path.join(ROOT, "more", "остальное", "токсикология", "алкоголь", "война")
 
 PREFIXES = ("ПР", "Л", "Н", "К", "Б", "Щ", "S", "Т")
 NUM_RE = re.compile(r"(?<![A-Za-zА-Яа-яЁё])(ПР|Л|Н|К|Б|Щ|S|Т)\d+(?![0-9])")
+TAG_RE = re.compile(r"^(ПР|Л|Н|К|Б|Щ|S|Т)\d+$")
 FIELDS = ("id", "file", "etymology", "desc", "name", "F", "Q")
 CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]")
 RU_RE = re.compile(r"[а-яА-ЯёЁ]")
@@ -47,7 +60,6 @@ def read(p):
 
 
 def front_matter(text):
-    """Возвращает (fm_lines, has_opening)."""
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return [], False
@@ -64,8 +76,6 @@ def check_a(path, text):
     fm, closed = front_matter(text)
     if not closed and fm:
         add("A", r, "front matter открыт '---', но нет закрывающего '---'")
-    elif not fm and (not text.splitlines() or text.splitlines()[0].strip() != "---"):
-        pass  # файл без front matter: поля не проверяем, только id по имени
     if closed:
         fields = {}
         for ln in fm:
@@ -80,7 +90,6 @@ def check_a(path, text):
             add("A", r, "id ('%s') != имя файла ('%s')" % (fid, base))
     if len(base) > 17:
         add("A", r, "id длиннее 17 знаков (%d)" % len(base))
-    # заголовки глубже ###
     in_code = False
     for n, ln in enumerate(text.splitlines(), 1):
         if ln.strip().startswith("```"):
@@ -122,99 +131,43 @@ def collect_numbers(paths_with_text):
     return nums
 
 
-W = os.path.join(ROOT, "more", "остальное", "токсикология", "алкоголь", "война")
-
-# Номера карточек определяются по фактическим файлам/разделам (Цикл 2).
-# Типы: id -> путь к носителю. Пустая строка пути => карточки нет.
-CARD_SOURCES = {
-    "Л": ("legends", r"(?:###|#+)\s*(?:⟨)?(Л\d+)(?:⟩)?"),   # файлы legends/Л*.md + заголовки
-    "Т": ("DICT.md", r"\*\*(Т\d+)\."),
-    "ПР": ("SCHEMA.md", r"^(ПР\d+)\."),
-    "Щ": ("Щит v0.1.md", r"^#+\s*(Щ\d+)"),
-    "К": ("Механизмы v0.1.md", r"^#+\s*(К\d+)"),
-    "Б": ("Болезни v0.1.md", r"^#+\s*(Б\d+)"),
-    "Н": ("drinks", r"^#+\s*(Н\d+)"),          # папки drinks/ нет -> пусто
-    "S": ("SOURCES.md", r"(?m)^(S\d+)[.:]"),   # SOURCES.md нет -> пусто
-}
+# ---------- C: существующие карточки ----------
+# (файл-носитель внутри W, регэксп строки определения)
+DEF_SOURCES = [
+    ("SCHEMA.md", re.compile(r"^(ПР\d+)\.")),
+    ("DICT.md", re.compile(r"\*\*(Т\d+)\.")),
+    ("Щит v0.1.md", re.compile(r"^#+\s*(Щ\d+)")),
+    ("Механизмы v0.1.md", re.compile(r"^#+\s*(К\d+)")),
+    ("Болезни v0.1.md", re.compile(r"^#+\s*(Б\d+)")),
+    ("SOURCES.md", re.compile(r"^(S\d+)[.:]")),
+    ("Напитки v0.1.md", re.compile(r"^#+\s*(Н\d+)")),
+]
 
 
 def registry_known():
-    """Номера карточек из фактических файлов-носителей."""
-    known = {}
-    for pref, (carrier, pat) in CARD_SOURCES.items():
-        p = os.path.join(W, carrier)
-        ids = set()
-        if os.path.isdir(p):
-            for fn in os.listdir(p):
-                m = re.fullmatch(pref + r"\d+", os.path.splitext(fn)[0])
-                if m:
-                    ids.add(m.group(0))
-        elif os.path.isfile(p):
-            txt = open(p, encoding="utf-8", errors="replace").read()
-            ids = set(re.findall(pat, txt))
-        else:
-            # носитель не создан: допустимы только одноимённые файлы в префиксной папке
-            pass
-        known[pref] = ids
+    """Номера карточек из фактических носителей + имена файлов-карточек."""
+    known = set()
+    # 1) имена файлов-карточек (везде в репо)
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules")]
+        for f in filenames:
+            base = os.path.splitext(f)[0]
+            if TAG_RE.fullmatch(base):
+                known.add(base)
+    # 2) строки определений в носителях
+    for fname, pat in DEF_SOURCES:
+        p = os.path.join(W, fname)
+        if os.path.isfile(p):
+            txt = read(p)
+            if txt:
+                for ln in txt.splitlines():
+                    m = pat.match(ln.strip())
+                    if m:
+                        known.add(m.group(1))
     return known
 
 
-def check_registry_tsv(known):
-    """C4: структура data/*.tsv + отсылки ссылаются на реестр."""
-    allids = set().union(*known.values()) if known else set()
-    tsvs = ["INDEX.tsv", "cards.tsv", "links.tsv"]
-    n = 0
-    for fn in tsvs:
-        p = os.path.join(ROOT, "data", fn)
-        if not os.path.isfile(p):
-            add("C", "data/" + fn, "реестр отсутствует")
-            continue
-        n += 1
-        with open(p, encoding="utf-8", errors="replace") as fh:
-            rows = [ln.rstrip("\n") for ln in fh]
-        if not rows:
-            add("C", "data/" + fn, "пустой файл")
-            continue
-        header = rows[0].split("\t")
-        ncols = len(header)
-        if "\t" not in rows[0]:
-            add("C", "data/" + fn, "нет табуляции в заголовках")
-        try:
-            idcol = [i for i, h in enumerate(header) if h.strip().lower() == "id"][0]
-        except IndexError:
-            idcol = None
-        seen = {}
-        for ln_no, row in enumerate(rows[1:], 2):
-            cells = row.split("\t")
-            if len(cells) != ncols:
-                add("C", "data/" + fn, "стр. %d: %d колонок вместо %d" % (ln_no, len(cells), ncols))
-                continue
-            if idcol is not None:
-                vid = cells[idcol].strip()
-                if not vid:
-                    add("C", "data/" + fn, "стр. %d: пустой id" % ln_no)
-                elif vid in seen:
-                    add("C", "data/" + fn, "стр. %d: дубликат id '%s'" % (ln_no, vid))
-                else:
-                    seen[vid] = ln_no
-            for ci, h in enumerate(header):
-                if h.strip().lower() in ("path", "file"):
-                    val = cells[ci].strip()
-                    if val and not os.path.exists(os.path.join(ROOT, val)):
-                        add("C", "data/" + fn, "стр. %d: путь не существует: %s" % (ln_no, val))
-        if fn == "links.tsv":
-            for ln_no, row in enumerate(rows[1:], 2):
-                cells = row.split("\t")
-                if len(cells) != ncols:
-                    continue
-                for cid in (cells[0].strip(), cells[1].strip()):
-                    if cid and cid not in allids:
-                        add("C", "data/links.tsv", "стр. %d: ссылка на отсутствующую карточку %s" % (ln_no, cid))
-    return n
-
-
-# ---------- C: ссылки и tsv ----------
-def check_links(paths_with_text, known):
+def check_links(paths_with_text, allids):
     for path, text in paths_with_text:
         r = rel(path)
         in_code = False
@@ -226,11 +179,11 @@ def check_links(paths_with_text, known):
                 continue
             for m in NUM_RE.finditer(ln):
                 tag = m.group(0)
-                if tag not in known:
+                if tag not in allids:
                     add("C", r, "стр. %d: отсылка на несуществующий номер %s" % (n, tag))
 
 
-def check_tsv():
+def check_tsv(allids):
     data_dir = os.path.join(ROOT, "data")
     if not os.path.isdir(data_dir):
         return 0
@@ -271,6 +224,16 @@ def check_tsv():
                 val = cells[ci].strip()
                 if val and not os.path.exists(os.path.join(ROOT, val)):
                     add("C", r, "стр. %d: путь не существует: %s" % (n, val))
+        if fn == "links.tsv" and "from_id" in header and "to_id" in header:
+            c1, c2 = header.index("from_id"), header.index("to_id")
+            for n, row in enumerate(rows[1:], 2):
+                cells = row.split("\t")
+                if len(cells) != ncols:
+                    continue
+                for ci in (c1, c2):
+                    cid = cells[ci].strip()
+                    if cid and cid not in allids:
+                        add("C", r, "стр. %d: ссылка на отсутствующую карточку %s" % (n, cid))
     return len(tsvs)
 
 
@@ -311,26 +274,25 @@ def main():
         check_d(p, t)
         check_e(p, t)
 
-    nums = collect_numbers(texts)
-    reg = registry_known()
-    known = set().union(*reg.values()) if reg else set()
-    check_links(texts, known)
-    ntsv = check_tsv() + check_registry_tsv(reg)
+    collect_numbers(texts)
+    allids = registry_known()
+    check_links(texts, allids)
+    ntsv = check_tsv(allids)
 
     print("Отчёт диагностики: %s" % ROOT)
-    print("Проверено .md: %d, .tsv: %d" % (len(texts), ntsv))
+    print("Проверено .md: %d, .tsv: %d, карточек в реестре: %d"
+          % (len(texts), ntsv, len(allids)))
     groups = ["A", "B", "C", "D", "E"]
     counts = {g: 0 for g in groups}
     for g, _, _ in violations:
         counts[g] += 1
+    print("Итого нарушений: %d" % sum(counts.values()))
     for g in groups:
         print("--- Группа %s: %d ---" % (g, counts[g]))
         for gg, path, msg in violations:
             if gg == g:
                 print("[%s] %s: %s" % (g, path, msg))
-    print("Итого нарушений: %d" % len(violations))
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
