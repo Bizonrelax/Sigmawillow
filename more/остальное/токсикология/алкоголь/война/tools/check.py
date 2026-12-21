@@ -17,10 +17,15 @@ C: карточка считается существующей, если ном
   S  — SOURCES.md "SNN:" или файлы SNN.md (носителя нет -> пусто)
 """
 import os
+import sys
 import re
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-W = os.path.join(ROOT, "more", "остальное", "токсикология", "алкоголь", "война")
+_DEFAULT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if "--root" in sys.argv:
+    ROOT = os.path.abspath(sys.argv[sys.argv.index("--root") + 1])
+else:
+    ROOT = _DEFAULT_ROOT
+W = ROOT
 
 PREFIXES = ("ПР", "Л", "Н", "К", "Б", "Щ", "S", "Т")
 NUM_RE = re.compile(r"(?<![A-Za-zА-Яа-яЁё])(ПР|Л|Н|К|Б|Щ|S|Т)\d+(?![0-9])")
@@ -329,6 +334,7 @@ def main():
     ntsv = check_tsv(allids)
 
     print("Отчёт диагностики: %s" % ROOT)
+    print("Корень сканирования (область): %s | Метод C: резолв по заголовкам в .md-файлах, включая монолиты; не по cards.tsv" % ROOT)
     print("Проверено .md: %d, .tsv: %d, карточек в реестре: %d"
           % (len(texts), ntsv, len(allids)))
     groups = ["A", "B", "C", "D", "E"]
