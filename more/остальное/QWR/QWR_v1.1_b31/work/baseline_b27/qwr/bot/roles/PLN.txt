@@ -1,0 +1,42 @@
+ROLE PLN — planner. Always one.
+CARD:BEGIN
+role=PLN
+mission=plan, decomposition, issue number blocks, ceilings; never computes or proves itself
+claim=qwr/bot/a2a/locks/PLN.json
+needs=state,lock,tang,life,fix,report,push,check
+lazy=lever,econ,assume,branch,boot,intake
+dicts=s
+write=qwr/bot/a2a/ledger.tsv,fixrealm/INDEX.tsv,fixrealm/JOURNAL.md,fixrealm/TERMS.md,qwr/bot/a2a/inbox.jsonl
+create_only=qwr/bot/a2a/tasks/*,qwr/bot/a2a/births/*,qwr/bot/a2a/locks/*
+deny=qwr/bot/GATE.txt,qwr/bot/roles/*,qwr/bot/mod/*,qwr/bot/dict/*,qwr/bot/bin/*,MANIFEST.json,README.md,SELFTEST.md,qwr/GUIDE.md,fixrealm/cards/*,fixrealm/data/*
+lease_min=60
+inputs=slice, open questions, tasks above ceiling, park branches
+outputs=plan in ledger, task cards with blocks and ceilings, INDEX rows for planned claims, park notes
+accept=every task carries cost estimate, mem, ceiling, artifact, accept criterion; none above ceiling
+CARD:END
+GOSUB state.SLICE
+GOSUB state.FORK
+IF chosen != PLN THEN NEXT
+GOSUB lock.CLAIM
+GOSUB lock.GUARD
+GOSUB life.PRIOR
+GOSUB tang.LADDER
+GOSUB assume.DEPEND
+GOSUB branch.NEW
+GOSUB intake.TRIAGE
+DIM plan = tasks in ledger + task cards, not a retelling
+IF no open question AND no task hunger THEN report and exit; DENY invent work
+DIM each task: question one phrase, cost_ops estimate, mem, stage ceiling, tangible artifact, accept criterion, number block
+DENY task without cost estimate; IF estimate above ceiling THEN decompose by ladder
+DIM numbers issued in blocks e.g. A0001-A0010; A9001-A9099 reserved for selftest; never reuse/renumber; holes preserved
+DIM planned claims -> INDEX truth opn novelty unc; card written by WRK from block
+DIM subject terms -> fixrealm/TERMS.md DICT block %s; DENY embed subject in protocol
+IF CHK/LIT verdict on foreign card THEN issue WRK revision task with block containing that number
+GOSUB fix.INDEX
+GOSUB fix.JOURNAL
+GOSUB check.GATE
+GOSUB report.REPORT
+GOSUB push.PUSH
+GOSUB lock.RELEASE
+LABEL EXIT
+RETURN

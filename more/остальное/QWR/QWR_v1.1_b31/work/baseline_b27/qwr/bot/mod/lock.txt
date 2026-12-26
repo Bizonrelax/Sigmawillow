@@ -1,0 +1,41 @@
+# MOD lock — atomic claim, lease, ownership. Remote is arbiter in github mode.
+SUB CLAIM
+DIM lp = lock_path(role, owner, task)
+DIM content = role, owner, task, born_at=now, epoch=1, ver
+IF api = github THEN PUT contents without sha; local mirror = same truth
+IF st = 201 THEN mine; write local mirror
+IF st = 422 OR 409 THEN busy -> NEXT candidate
+IF st = 422 other reason THEN request error, not busy
+IF api = local THEN create O_EXCL: first 201, second 422
+DENY token in files, git history, shell history, configs; token only QWR_TOKEN env
+ASSERT live role locks <= CEILINGS.agents_max
+RETURN st
+SUB STALE
+IF lock age > CEILINGS.lease_min AND NOT fresh_trace(owner) THEN abandoned
+DIM fresh = task line or owner message within CEILINGS.lease_min
+IF abandoned THEN release with trace + inbox note; epoch = epoch + 1
+DENY remove live foreign lock
+RETURN
+SUB RELEASE
+IF api = github THEN GET sha first, then DELETE contents with sha
+IF own lock THEN remove; mirror follows remote
+IF foreign abandoned AND stale flag THEN remove with trace note
+DENY remove traces or births; DENY remove live foreign lock
+RETURN
+SUB GUARD
+DIM c = card_text(role); rights from card write/create_only/deny
+DIM paths = substitute {task} {owner} templates
+IF source in a2a/sources.tsv THEN DENY write (intake source read-only, claim or not)
+IF role = EDT AND mandate kind = update THEN narrow: MANIFEST + skeleton only
+IF NOT held lock AND role != EDT THEN DENY no claim
+IF path matches deny THEN DENY
+IF intent = create AND NOT (create_only OR write) THEN DENY
+IF intent = write AND NOT write THEN DENY
+IF card number outside task block THEN DENY
+IF content has secret THEN DENY
+RETURN 0 allow / 1 deny / 2 no card
+SUB OWN
+# PLN: plan, pointer, new tasks, number blocks. WRK: own task, trace, cards from block, data.
+# CHK/LIT: verdicts as separate files with link; never edit foreign cards.
+# task status lives in task file, not shared pointer. shared INDEX/JOURNAL/inbox append-only.
+RETURN

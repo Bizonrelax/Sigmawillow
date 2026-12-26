@@ -1,0 +1,18 @@
+# MOD lever — owner levers. Load only on lever. Lazy.
+SUB LEVER
+DIM lever = separate line starting РЫЧАГ; execute only it; without РЫЧАГ it is a task description
+DIM lever overrides fork; executed by a concrete role; without rights guard denies
+IF РЫЧАГ ОТЧЁТ OR СТАТУС OR ОБЗОР THEN slice of state, read-only
+IF РЫЧАГ РАЗМОРОЗЬ <branch> THEN PLN, remove park on new angle, angle in task
+IF РЫЧАГ ПОТОЛОК [N] THEN PLN, show or change ops ceiling
+IF РЫЧАГ ПРОТОКОЛ <edit> THEN EDT, HUMAN-ONLY, edit and rebuild manifest
+IF РЫЧАГ СЛОВАРЬ THEN PLN, subject dictionary TERMS
+IF РЫЧАГ ПУБЛИКУЙ THEN push green stage and stop
+IF РЫЧАГ РАСЧИСТИ THEN remove abandoned locks older than lease without trace, with note; never touch live foreign
+IF publish/push without РЫЧАГ THEN per G0 publish green stage and stop
+IF продолжай without РЫЧАГ THEN resume own stage from last fixation
+HUMAN-ONLY:BEGIN
+protocol edit, removing live foreign lock, changing reserved blocks — only by human via lever
+HUMAN-ONLY:END
+DIM lever executed once; DENY repeat without new message
+RETURN

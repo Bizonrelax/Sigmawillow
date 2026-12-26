@@ -1,0 +1,8 @@
+# MOD intake — external source import, read-only sources. Lazy.
+SUB TRIAGE
+DIM INTAKE-n.tsv 16 columns; tables -> separate etalon TSV; code -> исполнялся: нет
+DIM sources registered in a2a/sources.tsv (path sha at); source read-only for every role
+IF repeat sha THEN IDEMPOTENT
+DIM normalize formula, detect kind; route by kind
+DENY write to intake source; DENY ann as ref
+RETURN

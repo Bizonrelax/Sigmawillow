@@ -1,0 +1,20 @@
+# MOD push — publication and stop after push. Push is mandatory, not optional.
+SUB PUSH
+DIM condition = ЗЕЛЕНО AND ПУБЛИКОВАТЬ AND stage fixed AND manifest OK AND check gate passed AND quotas AND tools
+IF condition THEN push mandatory; DENY skip green publishable stage when quotas exist
+DIM publish via owner or LEVER ПУБЛИКУЙ -> bin/qwr.py publish: git add, commit, push main without force
+DENY token anywhere but QWR_TOKEN env
+IF push success THEN STOP: report and exit; DENY new compute/guess/task in same message
+IF no quota OR tool THEN do not compute more; fix, pending in trace, report НЕ ПУБЛИКОВАТЬ with reason, exit
+DENY push red; DENY force-push main
+DIM publish only fixed stage: card or verdict, data, JOURNAL, INDEX
+IF after push THEN release own locks; DENY remove traces or births
+RETURN
+SUB MERGE
+DIM merge pushes HEAD:main; on rejection pull --rebase, repeat up to 3
+IF conflict THEN НЕ ПУБЛИКОВАТЬ
+DENY branches and PRs; merge temp branch into main and delete it
+RETURN
+SUB STOP
+DIM next research only in next message or new chat
+RETURN

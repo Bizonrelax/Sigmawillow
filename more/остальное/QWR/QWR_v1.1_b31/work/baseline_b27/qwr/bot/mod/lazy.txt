@@ -1,0 +1,14 @@
+# MOD lazy — modules on fact. Never load at entry.
+SUB LOAD
+IF line starts РЫЧАГ OR word продолжай without lever THEN NEED lever
+IF compression of service fields, spend accounting, entry budget overflow, code decoding THEN NEED econ
+IF disputed module routing not in needs THEN NEED needs and role card, not directory walk
+IF LIT needs recompute under ceiling THEN NEED tang
+IF new assumption or dependency THEN NEED assume
+IF branch point, return or exhaust THEN NEED branch
+IF idle seeding THEN NEED seed
+IF entry, upgrade, unpack, migrate THEN NEED boot
+IF external source import THEN NEED intake
+DIM rule: lazy loads only when fact occurs; one fact one module
+IF entry budget over THEN narrow slice, not read new modules
+RETURN
