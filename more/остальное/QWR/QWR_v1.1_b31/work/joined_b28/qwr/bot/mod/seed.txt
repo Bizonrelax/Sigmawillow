@@ -1,0 +1,7 @@
+# MOD seed — idle seeding of directions. Lazy. Subject chosen by IDE, never embedded in protocol.
+SUB SEED
+DIM seed card fields: посев да, параметр, эталон with independent source (not own run), тест, пол, приз, смена предмета
+DIM seed truth opn/unc; <= 3 directions; each reducible to testable claim with cheap test <= CEILINGS.cheap and novelty question
+IF subject changes THEN root reset; hand move to PLN
+DENY seed as proved; DENY embed subject in protocol
+RETURN

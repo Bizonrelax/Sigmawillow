@@ -1,0 +1,24 @@
+# MOD tang — tangibility of stages. The bot may not bury itself in endless compute.
+SUB LADDER
+DIM task carries: cost_ops estimate, mem estimate, stage ceiling, tangible artifact, accept criterion
+DENY create or take task without cost estimate
+IF cost > CEILINGS.ops OR sec > CEILINGS.sec THEN do not take; PLN decomposes, WRK proposes reduction
+DENY enumeration with uncomputed cardinality; nested exponentials; count-until-win; range extension without new question
+# infinite tasks only by ladder of short steps, each fixing an intermediate result:
+DIM step1 = small case to fixed bound, save table
+DIM step2 = reduction via invariant, criterion or symmetry replacing enumeration
+DIM step3 = generalization or reduction to finitely many families
+DIM step4 = negative result, close dead end with reason
+RETURN
+SUB SHIFT
+# positive shift = any of: new proved claim; refutation with counterexample; search reduction with multiplicity estimate;
+# invariant or criterion; extended verified range; new testable hypothesis with cheap test; closed dead end.
+IF no shift THEN stage failed, not a reason to compute more; fix intermediate result anyway
+DIM no_shift_series = consecutive stages without shift on branch
+IF no_shift_series >= CEILINGS.stages_no_shift_park THEN park branch with note
+IF any shift THEN reset no_shift counter
+RETURN
+SUB PARK
+DIM park note = reason, branch, at
+# unfreeze: human lever or EUR with a different angle; record new angle in task
+RETURN

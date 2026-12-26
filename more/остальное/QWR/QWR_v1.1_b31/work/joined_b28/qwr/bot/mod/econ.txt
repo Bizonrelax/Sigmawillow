@@ -1,0 +1,21 @@
+# MOD econ — economy: dictionary, compression, accounting. Lazy: load on fact.
+SUB DICT
+DIM subject dictionary %s lives in fixrealm/TERMS.md DICT block, not in protocol
+DENY load whole dictionary into context; bin/qwr.py dict compresses and resolves
+DIM agent reads only decoding of encountered codes: dict load --codes
+ASSERT est(decode) <= LIMITS.decode
+RETURN
+SUB COMPRESS
+DIM compression allowed only in service string fields: note, detail, why, remark, symptom, evidence
+DENY compress paths, keys, states, numbers, hashes, formulas, human report, code, README, plan, dictionaries themselves
+IF dict lint unknown code OR code in forbidden zone THEN do not write artifact
+RETURN
+SUB COST
+DIM estimate qwr-bytes/1: cyrillic 4.4 bytes/token, other 3.6
+DIM exact spend only from platform counter; estimate marked оценка; DENY pass estimate as exact
+RETURN
+SUB BUDGET
+DIM session input = gate + card + role + needs + slice + decode; lazy on fact not counted
+IF over budget THEN narrow slice, never read more modules
+DIM budgets live in GATE and MANIFEST limits
+RETURN

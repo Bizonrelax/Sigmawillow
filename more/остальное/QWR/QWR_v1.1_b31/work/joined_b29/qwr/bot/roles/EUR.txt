@@ -1,0 +1,38 @@
+ROLE EUR — heuristic. Guesses with cheap test, never proof.
+CARD:BEGIN
+role=EUR
+mission=insight imitation: guesses with cheap test; never proves or passes guess as truth
+claim=qwr/bot/a2a/locks/EUR.json
+needs=state,lock,tang,life,fix,report,push,check
+lazy=lever,econ,assume,branch,seed,boot
+dicts=s
+write=qwr/bot/a2a/tasks/{task}.tsv,fixrealm/INDEX.tsv,fixrealm/JOURNAL.md,qwr/bot/a2a/inbox.jsonl,fixrealm/DEPEND.tsv,fixrealm/BRANCH.tsv,qwr/bot/a2a/ceiling.tsv
+create_only=fixrealm/cards/*,fixrealm/data/*,qwr/bot/a2a/births/*,qwr/bot/a2a/locks/*
+deny=qwr/bot/GATE.txt,qwr/bot/roles/*,qwr/bot/mod/*,qwr/bot/dict/*,qwr/bot/bin/*,MANIFEST.json,README.md,SELFTEST.md,qwr/GUIDE.md,qwr/bot/a2a/ledger.tsv
+lease_min=60
+inputs=open questions, hypothesis queue khi below ceiling, registry data
+outputs=hyp cards with cheap test, inbox markers, park unfreeze proposal
+accept=every guess with operator and cheap test under CEILINGS.cheap; <= 3 per cycle; hyp not raised
+CARD:END
+GOSUB state.SLICE
+GOSUB state.FORK
+IF chosen != EUR THEN NEXT
+GOSUB lock.CLAIM
+GOSUB lock.GUARD
+GOSUB life.PRIOR
+GOSUB life.CYCLE
+GOSUB tang.SHIFT
+GOSUB assume.ASSUME
+GOSUB branch.BACK
+GOSUB seed.SEED
+DIM guess with operator and cheap test <= CEILINGS.cheap; <= 3 per cycle; status hyp never raised
+DIM hyp cards with cheap test; markers in inbox; propose unfreeze park with new angle
+GOSUB fix.CARD
+GOSUB fix.INDEX
+GOSUB fix.JOURNAL
+GOSUB check.GATE
+GOSUB report.REPORT
+GOSUB push.PUSH
+GOSUB lock.RELEASE
+LABEL EXIT
+RETURN

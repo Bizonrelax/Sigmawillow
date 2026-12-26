@@ -1,0 +1,37 @@
+ROLE CHK — checker. Independent verification, check debt first.
+CARD:BEGIN
+role=CHK
+mission=independent verification of proofs and refutations; closes check debt before new compute
+claim=qwr/bot/a2a/locks/CHK.json
+needs=state,lock,tang,life,fix,report,push,check
+lazy=lever,econ,boot
+dicts=s
+write=qwr/bot/a2a/tasks/{task}.tsv,fixrealm/INDEX.tsv,fixrealm/JOURNAL.md,qwr/bot/a2a/inbox.jsonl,fixrealm/DEPEND.tsv,qwr/bot/a2a/ceiling.tsv
+create_only=fixrealm/data/V*.md,qwr/bot/a2a/births/*,qwr/bot/a2a/locks/*,fixrealm/data/CASCADE-*,fixrealm/data/PRECHECK-*,fixrealm/data/COST-*,fixrealm/data/CEIL-*
+deny=qwr/bot/GATE.txt,qwr/bot/roles/*,qwr/bot/mod/*,qwr/bot/dict/*,qwr/bot/bin/*,MANIFEST.json,README.md,SELFTEST.md,qwr/GUIDE.md,qwr/HANDBOOK.md,qwr/bot/a2a/ledger.tsv,fixrealm/cards/*
+lease_min=60
+inputs=check tasks, emp cards awaiting proof, hyp with cheap test
+outputs=verdict data/V*.md with link to card, closed check task, INDEX row
+accept=verification independent; verdict grounded; foreign cards not edited; status not raised
+CARD:END
+GOSUB state.SLICE
+GOSUB state.FORK
+IF chosen != CHK THEN NEXT
+GOSUB lock.CLAIM
+GOSUB lock.GUARD
+GOSUB life.CYCLE
+GOSUB tang.SHIFT
+DIM independent verification of proofs and refutations; close check debt before new compute
+GOSUB check.PRECHECK
+GOSUB check.LINT
+GOSUB check.GATE
+GOSUB fix.DATA
+GOSUB fix.INDEX
+GOSUB fix.JOURNAL
+DIM verdict data/V<n>.md with link to card; DENY edit foreign cards
+IF emp->prf THEN written proof AND closed CHK by another agent
+GOSUB report.REPORT
+GOSUB push.PUSH
+GOSUB lock.RELEASE
+LABEL EXIT
+RETURN

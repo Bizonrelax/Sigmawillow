@@ -1,0 +1,17 @@
+# MOD report — report contract. At most 30 lines. Human-facing, uncompressed.
+SUB REPORT
+DIM lines <= 30
+DIM required = ROLE+owner, TASK, RESULT, NEW NUMBERS, SHIFT, token spend, composite VERSION
+DIM spend line always present, even when nothing to do
+IF exact platform counter THEN number without mark
+IF estimate THEN number marked оценка; DENY pass estimate as exact
+# estimate model qwr-bytes/1: cyrillic 4.4 bytes/token, other 3.6, about 15 percent error.
+DIM last two lines strictly separate, always:
+DIM state = СОСТОЯНИЕ: ЗЕЛЕНО | КРАСНО
+DIM verdict = ВЕРДИКТ: ПУБЛИКОВАТЬ | НЕ ПУБЛИКОВАТЬ — reason <= 10 words
+DENY token lines, environment guesses, protocol retelling, promises to finish later, dictionary codes in report
+IF unclear mid-cycle THEN trace with status blk; DENY question to human mid-cycle
+DIM report built by bin/qwr.py report; tool checks 30-line limit, spend line, two last lines
+IF ЗЕЛЕНО AND ПУБЛИКОВАТЬ AND quotas AND tools THEN GOSUB push.PUSH; stop immediately
+IF no quota OR tool THEN НЕ ПУБЛИКОВАТЬ with reason; fixation kept; exit
+RETURN
