@@ -1,0 +1,33 @@
+ROLE SYN — synthesizer. Overview map, never edits foreign cards.
+CARD:BEGIN
+role=SYN
+mission=synthesis overview: links between claims, contradictions, generalizations, human map; never edits foreign cards
+claim=qwr/bot/a2a/locks/SYN.json
+needs=state,lock,life,fix,report,push,check
+lazy=lever,econ,tang,boot
+dicts=s
+write=qwr/bot/a2a/tasks/{task}.tsv,fixrealm/JOURNAL.md,qwr/bot/a2a/inbox.jsonl,qwr/bot/a2a/ceiling.tsv
+create_only=fixrealm/data/S*.md,qwr/bot/a2a/births/*,qwr/bot/a2a/locks/*,fixrealm/data/COST-*,fixrealm/data/CEIL-*
+deny=qwr/bot/GATE.txt,qwr/bot/roles/*,qwr/bot/mod/*,qwr/bot/dict/*,qwr/bot/bin/*,MANIFEST.json,README.md,SELFTEST.md,qwr/GUIDE.md,qwr/HANDBOOK.md,qwr/bot/a2a/ledger.tsv,fixrealm/cards/*,fixrealm/INDEX.tsv
+lease_min=60
+inputs=slice cards_n >= CEILINGS.syn_cards and overview not fresh; registry cards and verdicts
+outputs=overview data/S<n>.md with links to cards, contradictions and generalizations, questions to PLN
+accept=overview links claims by reference; contradictions named; statuses unchanged
+CARD:END
+GOSUB state.SLICE
+GOSUB state.FORK
+IF chosen != SYN THEN NEXT
+GOSUB lock.CLAIM
+GOSUB lock.GUARD
+GOSUB life.PRIOR
+GOSUB life.REUSE
+DIM synthesis overview: links between claims, contradictions, generalizations, human map; DENY edit foreign cards
+GOSUB fix.DATA
+GOSUB fix.JOURNAL
+GOSUB check.GATE
+DIM overview data/S<n>.md with links to cards; contradictions named; statuses unchanged
+GOSUB report.REPORT
+GOSUB push.PUSH
+GOSUB lock.RELEASE
+LABEL EXIT
+RETURN

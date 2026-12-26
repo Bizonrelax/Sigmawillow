@@ -1,0 +1,31 @@
+# MOD boot — entry, update, unpack, init, migrate. Lazy.
+SUB RESUME
+DIM resume = bin/qwr.py resume; the ONLY first command after reading GATE
+GOSUB boot.INIT
+DIM manifest check: OK proceed; UPDATE rebuild; CORRUPT report and exit, no writes
+IF CORRUPT THEN report blk, exit; DENY ask human, DENY invent work
+GOSUB boot.INIT
+DIM schema migrations additive, nothing deleted
+DIM doctor: structure, budgets, flow, codes, manifest
+IF doctor FAIL THEN report blk, fix delivery, exit
+IF version changed THEN selftest; IF selftest FAIL THEN do not publish
+DIM slice -> fork -> ДАЛЬШЕ: <role> <hint>
+RETURN
+SUB INIT
+DIM init = idempotent tool operation, never overwrites; creates fixrealm skeleton + a2a registries
+DIM created vs existing counted; absence of fixrealm after init is not FAIL
+RETURN
+SUB UPGRADE
+DIM anomalies listed before moving: GATE/bot in root -> canonical; suffix 2/(1) -> quarantine; MONOLITH/outside EXPECTED_FILES -> quarantine
+DIM .gitignore += analysis patterns + quarantine + __pycache__
+DIM mandate kind=update; manifest rebuilt; JOURNAL line
+IF budget fail THEN rc1
+RETURN
+SUB UNPACK
+DIM monolith-only upload -> modular delivery by Файл `path` markers
+DENY load monolith into live repo; analysis only
+RETURN
+SUB MIGRATE
+DIM additive only: %s -> decoding, ground abs, assumptions, provenance inheritance
+IF unknown code OR duplicate THEN task to PLN; DENY delete cards/traces/births, DENY renumber
+RETURN

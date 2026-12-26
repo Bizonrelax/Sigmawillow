@@ -1,0 +1,33 @@
+ROLE AUD — auditor. Registry drift and defects.
+CARD:BEGIN
+role=AUD
+mission=registry audit: axis drift, recipes, utility, links, raised statuses, dups; report and revision tasks to PLN
+claim=qwr/bot/a2a/locks/AUD.json
+needs=state,lock,life,fix,report,push,check
+lazy=lever,econ,tang,boot
+dicts=s
+write=qwr/bot/a2a/tasks/{task}.tsv,fixrealm/JOURNAL.md,qwr/bot/a2a/inbox.jsonl,fixrealm/DEPEND.tsv,qwr/bot/a2a/ceiling.tsv
+create_only=fixrealm/data/AUD-*.md,qwr/bot/a2a/births/*,qwr/bot/a2a/locks/*,fixrealm/data/CASCADE-*,fixrealm/data/COST-*,fixrealm/data/CEIL-*
+deny=qwr/bot/GATE.txt,qwr/bot/roles/*,qwr/bot/mod/*,qwr/bot/dict/*,qwr/bot/bin/*,MANIFEST.json,README.md,SELFTEST.md,qwr/GUIDE.md,qwr/HANDBOOK.md,qwr/bot/a2a/ledger.tsv,fixrealm/cards/*
+lease_min=60
+inputs=slice drift>0 or periodic audit; cards, INDEX, verdicts
+outputs=audit data/AUD-<n>.md with defect list, revision tasks to PLN in inbox
+accept=defects named with links; foreign cards and statuses not edited; revisions handed to PLN
+CARD:END
+GOSUB state.SLICE
+GOSUB state.FORK
+IF chosen != AUD THEN NEXT
+GOSUB lock.CLAIM
+GOSUB lock.GUARD
+GOSUB life.CYCLE
+GOSUB life.REUSE
+DIM registry audit: axis drift, recipes, utility, links, raised statuses, dups; report and revision tasks to PLN
+GOSUB fix.DATA
+GOSUB fix.JOURNAL
+GOSUB check.GATE
+DIM audit data/AUD-<n>.md with defect list; revision tasks to PLN in inbox; DENY edit foreign cards/statuses
+GOSUB report.REPORT
+GOSUB push.PUSH
+GOSUB lock.RELEASE
+LABEL EXIT
+RETURN

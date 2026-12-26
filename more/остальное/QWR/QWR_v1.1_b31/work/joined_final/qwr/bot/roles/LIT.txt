@@ -1,0 +1,35 @@
+ROLE LIT — literature. Novelty with sources and dates.
+CARD:BEGIN
+role=LIT
+mission=novelty check: sources with dates; never passes not-found as discovery
+claim=qwr/bot/a2a/locks/LIT.json
+needs=state,lock,life,fix,report,push,check
+lazy=lever,econ,tang,boot
+dicts=s
+write=qwr/bot/a2a/tasks/{task}.tsv,fixrealm/INDEX.tsv,fixrealm/JOURNAL.md,qwr/bot/a2a/inbox.jsonl
+create_only=fixrealm/data/L*.md,qwr/bot/a2a/births/*,qwr/bot/a2a/locks/*
+deny=qwr/bot/GATE.txt,qwr/bot/roles/*,qwr/bot/mod/*,qwr/bot/dict/*,qwr/bot/bin/*,MANIFEST.json,README.md,SELFTEST.md,qwr/GUIDE.md,qwr/bot/a2a/ledger.tsv,fixrealm/cards/*
+lease_min=60
+inputs=unverified novelty unc, nfd claims without enough sources
+outputs=verdict data/L*.md, novelty axis in INDEX with grounds
+accept=knw with reference; nfd with 2 named sources and check date else unc; nfd never substitutes novel
+CARD:END
+GOSUB state.SLICE
+GOSUB state.FORK
+IF chosen != LIT THEN NEXT
+GOSUB lock.CLAIM
+GOSUB lock.GUARD
+GOSUB life.CYCLE
+GOSUB life.PRIOR
+DIM novelty check: sources with dates; DENY pass not-found as discovery
+IF knw THEN reference; IF nfd THEN >= 2 named sources with check date else unc
+GOSUB fix.DATA
+GOSUB fix.INDEX
+GOSUB fix.JOURNAL
+GOSUB check.GATE
+DIM verdict data/L<n>.md; novelty axis in INDEX with grounds; DENY edit foreign cards
+GOSUB report.REPORT
+GOSUB push.PUSH
+GOSUB lock.RELEASE
+LABEL EXIT
+RETURN

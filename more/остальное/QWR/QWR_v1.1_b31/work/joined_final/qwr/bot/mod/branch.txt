@@ -1,0 +1,22 @@
+# MOD branch — branching points, returns, exhaust. Lazy.
+SUB NEW
+DIM BRANCH.tsv columns = point card question parent depth branches_tried status next_angles at
+ASSERT depth <= CEILINGS.branch_depth
+IF depth > CEILINGS.branch_depth THEN refuse
+DIM branch new status = open|done|park|ref|ann
+RETURN
+SUB BACK
+DIM return only when all children closed AND new angle present
+ASSERT returns <= CEILINGS.branch_returns
+IF children open THEN refuse return
+IF no new angle THEN refuse return
+DIM return_due = open points with all children done/park/ref/ann
+RETURN
+SUB PARK
+IF exhaust THEN park branch with note
+IF no_shift_series >= CEILINGS.stages_no_shift_park THEN park
+DIM unfreeze by human lever or EUR with different angle
+RETURN
+SUB LIST
+DIM branch list shows points, depth, status, return_due
+RETURN
