@@ -1,0 +1,36 @@
+# MOD state — slice of state and role fork. Single source of truth for routing.
+SUB SLICE
+DIM s = bin/qwr.py slice
+# one call replaces directory walks; chat memory is never a state source.
+ASSERT est(s) <= LIMITS.slice
+IF est(s) > LIMITS.slice THEN narrow task list, never read more
+DIM agents = live locks; roles = busy map; ver = composite version
+DIM debt_chk = open check tasks + emp cards awaiting closed CHK
+DIM khi = hyp cards in queue; debt_lit_active = active novelty debt
+DIM ready_n = ready tasks; open_q = opn cards + open/blk tasks
+DIM drift = axis mismatches INDEX vs cards; cards_n = card count
+DIM return_due = branch points with all children closed
+DIM idle = ready_n=0 AND open_q=0 AND debt_chk=0 AND agents=0 AND lit_active=0 AND return_due=0
+# slice writes nothing; read-only. State writes live in task files and fixrealm.
+RETURN s
+SUB FORK
+# canonical order, first eligible wins; busy role -> NEXT candidate. Mirrors code FORK_ORDER.
+IF NOT (debt_chk > 0 AND free CHK) THEN NEXT
+RETURN CHK
+IF NOT (debt_lit_active > 0 AND free LIT AND NOT (last_role = LIT AND ready_n > 0)) THEN NEXT
+RETURN LIT
+IF NOT (((ready_n = 0 AND open_q > 0) OR return_due > 0) AND free PLN) THEN NEXT
+RETURN PLN
+IF NOT (drift > 0 AND free AUD) THEN NEXT
+RETURN AUD
+IF NOT ((return_due > 0 OR (khi < CEILINGS.khi_max AND open_q > 0)) AND free EUR) THEN NEXT
+RETURN EUR
+IF NOT (ready_n > 0 AND free WRK) THEN NEXT
+RETURN WRK
+IF NOT (cards_n >= CEILINGS.syn_cards AND NOT fresh_syn AND free SYN) THEN NEXT
+RETURN SYN
+IF NOT (idle AND free IDE) THEN NEXT
+RETURN IDE
+ELSE RETURN EXIT
+# constraints: PLN always one; CHK before WRK; at most CEILINGS.agents_max live agents.
+RETURN

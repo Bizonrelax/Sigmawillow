@@ -1,0 +1,19 @@
+# MOD assume — conditional grounds, dependencies, cascade. Lazy.
+SUB ASSUME
+DIM ground = abs (unconditional) or cnd (conditional)
+IF any base cnd OR base not prf/def THEN ground = cnd
+DENY cnd as ground for abs; DENY ann as lemma
+ASSERT cnd_depth <= CEILINGS.cnd_depth
+ASSERT open assumptions <= CEILINGS.assume_open
+IF cards_n >= CEILINGS.cnd_share_min_cards THEN ASSERT cnd_share <= CEILINGS.cnd_share
+IF assumption older than CEILINGS.assume_deadline stages THEN overdue
+RETURN
+SUB DEPEND
+DIM DEPEND.tsv columns = id base ground at by
+DIM depend add computes ground; refuse depth overflow, assumption overflow, cnd share overflow
+RETURN
+SUB CASCADE
+DIM cascade prf requires proof + closed CHK; recompute grounds to fixed point; never change truth
+DIM cascade ref/ann: dependents lose ground; ann != ref; card bodies not edited by cascade
+DIM CASCADE-n.md = Russian verdict; run cascade on ann base
+RETURN

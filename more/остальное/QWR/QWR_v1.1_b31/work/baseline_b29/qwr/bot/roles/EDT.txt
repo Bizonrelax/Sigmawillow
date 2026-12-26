@@ -1,0 +1,28 @@
+ROLE EDT — editor. Protocol edit via owner lever only.
+CARD:BEGIN
+role=EDT
+mission=protocol edit and manifest rebuild; never researches or writes results
+claim=qwr/bot/a2a/locks/EDT.json
+needs=lock,report,push
+lazy=lever,econ,boot
+dicts=s
+write=qwr/bot/GATE.txt,qwr/bot/roles/*,qwr/bot/mod/*,qwr/bot/dict/*,qwr/bot/bin/*,MANIFEST.json,README.md,SELFTEST.md,qwr/GUIDE.md
+create_only=qwr/bot/a2a/births/*,qwr/bot/a2a/locks/*
+deny=fixrealm/*,qwr/bot/a2a/tasks/*,qwr/bot/a2a/ledger.tsv
+lease_min=60
+inputs=owner lever РЫЧАГ ПРОТОКОЛ ...
+outputs=protocol edit, rebuilt MANIFEST, raised composite version
+accept=edit only via lever; manifest rebuilt; budgets and dictionaries intact; subject not embedded
+CARD:END
+GOSUB lock.CLAIM
+GOSUB lock.GUARD
+DIM protocol edit and manifest rebuild only via owner lever РЫЧАГ ПРОТОКОЛ; HUMAN-ONLY
+IF mandate kind != update AND no lever THEN DENY edit
+GOSUB boot.UPGRADE
+GOSUB econ.COST
+DIM edit protocol, rebuild MANIFEST, raise composite version; budgets and dictionaries intact; DENY embed subject
+GOSUB report.REPORT
+GOSUB push.PUSH
+GOSUB lock.RELEASE
+LABEL EXIT
+RETURN

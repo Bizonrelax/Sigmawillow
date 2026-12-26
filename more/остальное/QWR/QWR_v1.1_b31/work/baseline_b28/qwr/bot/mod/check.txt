@@ -1,0 +1,19 @@
+# MOD check — mandatory gate before publishing a card, built into the stage, not a separate task.
+SUB PRECHECK
+DIM new formula/invariant/criterion/generalization run on saved data/*.tsv rows (precheck)
+IF generalization from private case breaks on >= 1 saved solution THEN reject
+DIM result -> card section Самопроверка; without it card not published
+RETURN
+SUB LINT
+DIM before push lint: INDEX and cards agree, links and data exist, columns intact, no placeholder code in text, no dups, single version stamp
+IF defect THEN do not publish
+DIM reproducibility: Markdown and TSV in repo, INDEX generated; DENY manual Word/docx transfer (makes emp unverifiable)
+IF emp THEN requires data and recipe
+RETURN
+SUB GATE
+GOSUB check.PRECHECK
+GOSUB check.LINT
+IF precheck fail OR lint defect THEN DENY publish
+DIM novelty before effort: before big enumeration or range extension LIT closes classic cls/knw with references
+IF range extension of classic without new question THEN wasted work
+RETURN
