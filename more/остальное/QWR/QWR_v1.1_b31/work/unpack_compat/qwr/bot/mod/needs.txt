@@ -1,0 +1,16 @@
+# MOD needs — map of mandatory role modules. Load only those listed in card needs.
+SUB MAP
+NEED PLN = state lock tang life fix report push check
+NEED WRK = state lock tang life fix report push check
+NEED EUR = state lock tang life fix report push check
+NEED CHK = state lock tang life fix report push check
+NEED LIT = state lock life fix report push check
+NEED IDE = state lock tang life fix report push check
+NEED SYN = state lock life fix report push check
+NEED AUD = state lock life fix report push check
+NEED EDT = lock report push
+DENY substitute missing module with guesses; IF needs module absent THEN release claim, report, exit
+DIM lazy loads on fact, not at entry: lever on lever; econ on compression/accounting/overflow; tang for LIT only on recompute
+ASSERT sum(needs tokens per role) <= LIMITS.needs
+IF over THEN narrow slice, never read more
+RETURN

@@ -1,0 +1,149 @@
+# QWR v1.1 — modular research protocol
+
+Composite version: `QWR:ALV-1.1_PPV-1.1_TAV-1.1` (build b26 and up).
+
+QWR is a subject-neutral protocol for a swarm of research agents. The subject is a
+claim, not code. The goal is a discovery or a positive shift, fixed so that a human
+can find and reuse it a month later having forgotten everything. The protocol itself
+contains no subject mathematics: the subject lives only in `fixrealm/`.
+
+This repository root is the upload-ready modular delivery. The single-file monolith
+`QWR_v1.1_MONOLITH.md` is for analysis only and must never be uploaded to the live repo.
+
+## Layout
+
+    README.md            this file (English first, Russian below)
+    MANIFEST.json        version, file hashes, token estimates, limits
+    SELFTEST.md          acceptance mapping and golden cases (Russian)
+    .gitignore           analysis artifacts, quarantine, caches, secrets
+    qwr/GUIDE.md         detailed human guide (Russian)
+    qwr/bot/GATE.txt     the only entry point an agent reads
+    qwr/bot/dict/        subject.kv address point (%s codes resolve from fixrealm/TERMS.md)
+    qwr/bot/roles/       nine role cards + DSL bodies: PLN WRK EUR CHK LIT IDE SYN AUD EDT
+    qwr/bot/mod/         seventeen DSL modules (needs + lazy)
+    qwr/bot/bin/qwr.py   the instrument (stdlib only)
+    qwr/bot/a2a/         tasks, births, locks, ledger, inbox, park, ceiling, sources
+    fixrealm/            empty skeleton: cards, data, INDEX, TERMS, JOURNAL, DEPEND, BRANCH
+
+## Quick start for the owner
+
+1. Upload the files of this root into the target repository (Upload file).
+2. Put the owner token into the environment variable `QWR_TOKEN` only — never into files or history.
+3. Tell the agent: "Read GATE and run resume."
+4. The agent runs `python3 qwr/bot/bin/qwr.py resume`; it rebuilds the manifest if needed,
+   checks integrity, picks a role from the state slice, and prints `ДАЛЬШЕ: <role> <hint>`.
+
+The agent never asks the human mid-cycle. Unclear things go to the trace with status `blk`.
+
+## Machine layer and human layer
+
+The machine layer (`qwr/bot`: GATE, roles, mod, dict) is English telegraphic DSL with the
+operators DIM, IF/THEN/ELSEIF, ELSE, GOTO, GOSUB, RETURN, NEED, DENY, ASSERT, NEXT.
+Prose is removed; spaghetti is forbidden; the graph is linted by `qwr.py flow`.
+The human layer (README, GUIDE, SELFTEST) and the chat answer are detailed Russian.
+
+Hard limit numbers live only in MANIFEST/code, never duplicated in the DSL.
+The three protocol dictionaries `%c/%g/%r` are removed; only the subject dictionary `%s`
+remains, and it lives in `fixrealm/TERMS.md`, not in the protocol.
+
+## Budgets (estimated tokens, qwr-bytes/1)
+
+    gate <= 3000      role card <= 800     role file <= 2500
+    needs per role <= 6000                 slice <= 1500
+    decode <= 500     session input <= 18000 (target 12000)
+
+Exceeding a budget is healed by narrowing the slice, never by reading more.
+New modules (assume, branch, seed, boot, intake) are lazy: loaded on fact, never in needs.
+The estimate qwr-bytes/1 is an estimate, not the platform counter; exact spend comes only
+from the platform counter and an estimate is always marked as an estimate.
+
+## Safety invariants
+
+Token only in `QWR_TOKEN`. No force-push to main. No push of red. No protocol edit from an
+executor role (only EDT via owner lever). No deletion of cards, traces, births. No renumbering.
+No status raise without ground. Not-found is never a discovery. No task without a cost estimate.
+A claim is an atomic create without sha; an abandoned lock (older than the lease, no fresh trace)
+is released with a trace note and epoch+1; a live foreign lock is never removed.
+
+## Verification
+
+    python3 qwr/bot/bin/qwr.py doctor      # structure, budgets, flow, codes, manifest
+    python3 qwr/bot/bin/qwr.py flow        # protocol graph lint (7 checks)
+    python3 qwr/bot/bin/qwr.py selftest    # synthetic sandboxes, golden cases 8/11.7/12.7/17.12/19.5
+
+All three must end OK. See SELFTEST.md for the acceptance mapping.
+
+---
+
+# QWR v1.1 — модульный протокол исследования (русский)
+
+Композитная версия: `QWR:ALV-1.1_PPV-1.1_TAV-1.1` (сборка b26 и выше).
+
+QWR — предметно-нейтральный протокол для роя исследовательских агентов. Предмет —
+утверждение, не код. Цель — открытие или положительный сдвиг, зафиксированный так,
+что человек найдёт и переиспользует его через месяц, всё забыв. В самом протоколе
+предметной математики нет: предмет живёт только в `fixrealm/`.
+
+Корень репозитория — модульная поставка, готовая к Upload file. Монолит
+`QWR_v1.1_MONOLITH.md` — только для анализа, загружать его в живой репозиторий запрещено.
+
+## Состав
+
+    README.md            этот файл (английский первый, русский ниже)
+    MANIFEST.json        версия, хэши файлов, оценки токенов, лимиты
+    SELFTEST.md          соответствие приёмке и золотые случаи
+    .gitignore           артефакты анализа, карантин, кэши, секреты
+    qwr/GUIDE.md         подробное человеческое руководство
+    qwr/bot/GATE.txt     единственная точка входа агента
+    qwr/bot/dict/        точка адреса subject.kv (коды %s раскрываются из fixrealm/TERMS.md)
+    qwr/bot/roles/       девять карточек ролей и DSL-тела: PLN WRK EUR CHK LIT IDE SYN AUD EDT
+    qwr/bot/mod/         семнадцать DSL-модулей (needs и lazy)
+    qwr/bot/bin/qwr.py   инструмент (только stdlib)
+    qwr/bot/a2a/         задачи, рождения, замки, ledger, inbox, park, ceiling, sources
+    fixrealm/            пустой каркас: cards, data, INDEX, TERMS, JOURNAL, DEPEND, BRANCH
+
+## Что делать владельцу после Upload file
+
+1. Загрузить файлы этого корня в целевой репозиторий (Upload file).
+2. Положить токен владельца только в переменную окружения `QWR_TOKEN` — не в файлы и историю.
+3. Сказать агенту: «Читай GATE и выполняй resume».
+4. Агент выполняет `python3 qwr/bot/bin/qwr.py resume`: при необходимости пересобирает манифест,
+   проверяет целостность, выбирает роль по срезу состояния и печатает `ДАЛЬШЕ: <роль> <подсказка>`.
+
+Агент не задаёт вопросов человеку в середине цикла. Непонятное уходит в след со статусом `blk`.
+
+## Машинный и человеческий слой
+
+Машинный слой (`qwr/bot`: GATE, roles, mod, dict) — английский телеграф с операторами
+DIM, IF/THEN/ELSEIF, ELSE, GOTO, GOSUB, RETURN, NEED, DENY, ASSERT, NEXT. Проза убрана,
+спагетти запрещён, граф проверяется `qwr.py flow`. Человеческий слой (README, GUIDE,
+SELFTEST) и ответ в чат — подробный русский.
+
+Числа жёстких лимитов живут только в MANIFEST/коде и не дублируются в DSL. Три протокольных
+словаря `%c/%g/%r` удалены; остался только предметный `%s`, и он живёт в `fixrealm/TERMS.md`.
+
+## Бюджеты (оценка токенов, qwr-bytes/1)
+
+    шлюз <= 3000      карточка роли <= 800     ролевой файл <= 2500
+    needs роли <= 6000                         срез <= 1500
+    расшифровка <= 500                         вход сессии <= 18000 (цель 12000)
+
+Превышение лечится сужением среза, а не дочитыванием. Новые модули (assume, branch, seed,
+boot, intake) — lazy: грузятся по факту, не входят в needs. Оценка qwr-bytes/1 — оценка,
+не счётчик платформы; точный расход только из счётчика платформы, оценка всегда помечается.
+
+## Инварианты безопасности
+
+Токен только в `QWR_TOKEN`. Без force-push в main. Без пуша красного. Без правки протокола
+из роли исполнителя (только EDT по рычагу). Без удаления карточек, следов, рождений.
+Без перенумерации. Без повышения статуса без основания. Не найдено — не открытие.
+Задача без оценки стоимости не создаётся. Захват — атомарное создание без sha; брошенный
+замок (старше аренды, без свежего следа) снимается с записью и эпоха+1; живой чужой не снимать.
+
+## Проверка
+
+    python3 qwr/bot/bin/qwr.py doctor      # структура, бюджеты, flow, коды, манифест
+    python3 qwr/bot/bin/qwr.py flow        # линт графа протокола (7 проверок)
+    python3 qwr/bot/bin/qwr.py selftest    # синтетические песочницы, золотые 8/11.7/12.7/17.12/19.5
+
+Все три должны завершиться OK. Соответствие приёмке — в SELFTEST.md.
