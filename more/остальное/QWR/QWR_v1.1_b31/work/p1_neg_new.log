@@ -1,0 +1,39 @@
+PASS	P1-12	дрейф кэша по содержимому карточек	drift=1
+PASS	P1-13	slice.ready исключает замороженные ветки	ready=[]
+PASS	P1-14	lint не падает IndexError на короткой строке INDEX	LINT ДЕФЕКТЫ:
+  колонки 3!=12: A9602
+  нет поля польза: в A9602
+  нет поля опора: в A9602
+  нет поля провенанс: в A9602
+
+PASS	P1-15	строка INDEX не 12 колонок отклонена	1 строка INDEX: ровно 12 колонок
+PASS	P1-16	lint ловит LaTeX и цикл DEPEND	latex=LINT ДЕФЕКТЫ:
+  LaTeX в A9604 cyc=LINT ДЕФЕКТЫ:
+  LaTeX в A9604
+  опора ка
+PASS	P1-17	flow видит GOTO внутри IF	PASS	каждый GOSUB имеет SUB и RETURN	
+FAIL	метки достижимы, GOTO определён	qwr/b
+PASS	P1-18	нулевая оценка и потолок выше жёсткого максимума отклонены	1 задача без положительной оценки стоимо | 1 потолок выше жёсткого максимума операц
+PASS	P1-19	отчёт: состояние/вердикт обязательны, причина<=10, exact с источником	1 СОСТОЯНИЕ обязательно: ЗЕЛЕН|1 причина вердикта больше 10 с|1 точный расход требует источн
+PASS	P1-20	предметный бюджет не выше входа 18000	budget=18000
+PASS	P1-21	ветка со статусом returned принимается	200 точка B9609 глубина 1 статус returned
+PASS	P1-22	свежий след по своей задаче + продление аренды	release=0 age=0.0
+PASS	P1-23	github: guard читает удалённый замок; release не-dict отказывает	guard=0 rel=1 замок не dict, освобождение не подтвер
+PASS	P1-24	токен не в argv git (GIT_CONFIG env)	add -A
+diff --cached --name-only
+diff --cached
+status --porcelain
+-c user.name=q
+PASS	P1-25	исключение анализ-файла на unborn-ветке (git rm --cached)	.gitignore
+MANIFEST.json
+README.md
+SELFTEST.md
+fixrealm/BRANCH.tsv
+fixrealm/DEPE
+PASS	P1-26	selftest SKIP c причиной на git<2.28	nore не заканчивается ровно одним \n
+PASS	V check отказ: секрет в теле	VOL CHECK ОТКАЗ QWR_v1.1_MONVOL1.md:
+SELFTEST OK
+
+PASS	P1-27	словарь только предметный %s (слой %c не принимается)	НЕИЗВЕСТНЫЙ КОД %c1
+
+P1 NEGATIVE: PASS=16 FAIL=0 (PASS=дефект закрыт)

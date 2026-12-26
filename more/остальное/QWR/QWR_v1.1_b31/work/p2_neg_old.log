@@ -1,0 +1,8 @@
+FAIL	P2-30	читатели inbox read/task list/ledger show/birth list/branch get/depend get	0/6 читателей
+FAIL	P2-32	INDEX.md/CEILING.md перегенерируются после мутаций	index=False ceiling=False
+FAIL	P2-33	lint называет неполноту, не сироту	LINT ДЕФЕКТЫ:
+  emp без data и доказательства A9804
+FAIL	P2-36	doctor --quiet: только вердикт, без построчных PASS	usage: qwr.py [-h] [--root ROOT]
+              {manifest,tokens,dict,card,need,slice,init,resume,upg
+
+P2 NEGATIVE: PASS=0 FAIL=4 (PASS=дефект закрыт)

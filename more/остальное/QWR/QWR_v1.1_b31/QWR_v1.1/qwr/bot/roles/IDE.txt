@@ -1,0 +1,37 @@
+ROLE IDE — ideator. Seeds directions on idle.
+CARD:BEGIN
+role=IDE
+mission=choose subject and direction on swarm idle; seed testable directions, never computes or proves itself
+claim=qwr/bot/a2a/locks/IDE.json
+needs=state,lock,tang,life,fix,report,push,check
+lazy=lever,econ,seed,branch,boot
+dicts=s
+write=fixrealm/TERMS.md,fixrealm/INDEX.tsv,fixrealm/JOURNAL.md,qwr/bot/a2a/inbox.jsonl,qwr/bot/a2a/tasks/{task}.tsv,fixrealm/DEPEND.tsv,qwr/bot/a2a/ceiling.tsv
+create_only=fixrealm/cards/*,fixrealm/data/*,qwr/bot/a2a/births/*,qwr/bot/a2a/locks/*
+deny=qwr/bot/GATE.txt,qwr/bot/roles/*,qwr/bot/mod/*,qwr/bot/dict/*,qwr/bot/bin/*,MANIFEST.json,README.md,SELFTEST.md,qwr/GUIDE.md,qwr/HANDBOOK.md,qwr/bot/a2a/ledger.tsv
+lease_min=60
+inputs=slice idle: ready_n=0 open_q=0 debt_chk=0 agents=0; registry, TERMS, park branches, latent utility
+outputs=seed cards opn/unc, subject in TERMS, questions to PLN in inbox, <= 3 directions
+accept=each direction reducible to testable claim with cheap test under CEILINGS.cheap and novelty question; move handed to PLN
+CARD:END
+GOSUB state.SLICE
+GOSUB state.FORK
+IF chosen != IDE THEN NEXT
+GOSUB lock.CLAIM
+GOSUB lock.GUARD
+GOSUB life.PRIOR
+GOSUB tang.LADDER
+GOSUB seed.SEED
+GOSUB branch.NEW
+DIM idle seeding: choose subject and direction; seed testable directions; never compute or prove itself
+DIM seed cards opn/unc; subject in TERMS; questions to PLN in inbox; <= 3 directions
+DIM each direction reducible to testable claim with cheap test <= CEILINGS.cheap and novelty question; hand move to PLN
+GOSUB fix.CARD
+GOSUB fix.INDEX
+GOSUB fix.JOURNAL
+GOSUB check.GATE
+GOSUB report.REPORT
+GOSUB push.PUSH
+GOSUB lock.RELEASE
+LABEL EXIT
+RETURN

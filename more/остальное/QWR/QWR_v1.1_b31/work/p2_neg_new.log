@@ -1,0 +1,8 @@
+PASS	P2-30	читатели inbox read/task list/ledger show/birth list/branch get/depend get	6/6 читателей
+PASS	P2-32	INDEX.md/CEILING.md перегенерируются после мутаций	index=True ceiling=True
+PASS	P2-33	lint называет неполноту, не сироту	LINT ДЕФЕКТЫ:
+  неполнота: emp без data и доказательства A9804
+PASS	P2-36	doctor --quiet: только вердикт, без построчных PASS	VER QWR:ALV-1.1_PPV-1.1_TAV-1.1_b26 | MANIFEST OK
+DOCTOR OK
+
+P2 NEGATIVE: PASS=4 FAIL=0 (PASS=дефект закрыт)

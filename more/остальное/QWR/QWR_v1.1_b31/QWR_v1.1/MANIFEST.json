@@ -1,0 +1,258 @@
+{
+ "protocol": "QWR",
+ "version": "1.1",
+ "composite": "QWR:ALV-1.1_PPV-1.1_TAV-1.1",
+ "build": 31,
+ "estimator": "qwr-bytes/1 (оценка)",
+ "built_at": "2026-12-11T08:06:07Z",
+ "scope": [
+  "README.md",
+  "SELFTEST.md",
+  ".gitignore",
+  "qwr/GUIDE.md",
+  "qwr/HANDBOOK.md",
+  "qwr/bot/GATE.txt",
+  "qwr/bot/dict/subject.kv",
+  "qwr/bot/roles/PLN.txt",
+  "qwr/bot/roles/WRK.txt",
+  "qwr/bot/roles/EUR.txt",
+  "qwr/bot/roles/CHK.txt",
+  "qwr/bot/roles/LIT.txt",
+  "qwr/bot/roles/IDE.txt",
+  "qwr/bot/roles/SYN.txt",
+  "qwr/bot/roles/AUD.txt",
+  "qwr/bot/roles/EDT.txt",
+  "qwr/bot/mod/state.txt",
+  "qwr/bot/mod/lock.txt",
+  "qwr/bot/mod/tang.txt",
+  "qwr/bot/mod/life.txt",
+  "qwr/bot/mod/fix.txt",
+  "qwr/bot/mod/report.txt",
+  "qwr/bot/mod/push.txt",
+  "qwr/bot/mod/check.txt",
+  "qwr/bot/mod/econ.txt",
+  "qwr/bot/mod/lever.txt",
+  "qwr/bot/mod/lazy.txt",
+  "qwr/bot/mod/needs.txt",
+  "qwr/bot/mod/boot.txt",
+  "qwr/bot/mod/assume.txt",
+  "qwr/bot/mod/branch.txt",
+  "qwr/bot/mod/seed.txt",
+  "qwr/bot/mod/intake.txt",
+  "qwr/bot/bin/qwr.py"
+ ],
+ "exclude": [
+  "qwr/bot/a2a",
+  "fixrealm",
+  "qwr/quarantine"
+ ],
+ "limits": {
+  "gate": 3000,
+  "card": 800,
+  "role": 2500,
+  "needs": 6000,
+  "slice": 1500,
+  "decode": 500,
+  "input": 18000,
+  "input_target": 12000
+ },
+ "ceilings": {
+  "ops": 10000000.0,
+  "ops_hard_max": 20000000.0,
+  "sec": 120,
+  "mem_mb": 512,
+  "out_mb": 5,
+  "cheap": 100000.0,
+  "khi_max": 12,
+  "lease_min": 60,
+  "agents_max": 3,
+  "cnd_depth": 3,
+  "assume_open": 5,
+  "cnd_share": 0.3,
+  "cnd_share_min_cards": 10,
+  "branch_depth": 4,
+  "branch_returns": 3,
+  "assume_deadline": 5,
+  "lit_threshold": 1,
+  "syn_cards": 8,
+  "subject_default": 8000,
+  "window_tokens": 200000,
+  "reserve_tokens": 20000,
+  "auto_window_h": 24,
+  "auto_per_branch": 3,
+  "stages_no_shift_park": 3,
+  "no_shift_ban": 2
+ },
+ "files": {
+  ".gitignore": {
+   "sha256": "5b7902cd481df3a256536aaf13e39f0af02b0c1176cda6e7411583c6af3c68a9",
+   "bytes": 218,
+   "tokens_est": 61
+  },
+  "README.md": {
+   "sha256": "bf816af02c13f5b479e39a99394732c56d1ebade4ac9a5e21bc9a54f39a218a8",
+   "bytes": 18286,
+   "tokens_est": 4649
+  },
+  "SELFTEST.md": {
+   "sha256": "89d3e8e78980338ddbf20b47147b03be46409fc22119dfa79e66e6218a0b2b89",
+   "bytes": 20135,
+   "tokens_est": 5022
+  },
+  "qwr/GUIDE.md": {
+   "sha256": "10f60320d78697d7da999f3bfff372c6171f92ac68ae68855d769a4a9b1cd55d",
+   "bytes": 36649,
+   "tokens_est": 8979
+  },
+  "qwr/HANDBOOK.md": {
+   "sha256": "669aba8f6905dcb56756414ee7ddcc405fd2e6100f4cf4cd7b273c8d0d37b7ae",
+   "bytes": 21840,
+   "tokens_est": 5345
+  },
+  "qwr/bot/GATE.txt": {
+   "sha256": "26a75172fc1cfd6f4274ca8959e6f317a4aef6a75ad3b313cf560a929a047a7c",
+   "bytes": 6216,
+   "tokens_est": 1714
+  },
+  "qwr/bot/bin/qwr.py": {
+   "sha256": "3c5a68dfa597089124c598bf3959eaf8817c8d2bec9c53de989e699085b15f9b",
+   "bytes": 293465,
+   "tokens_est": 78713
+  },
+  "qwr/bot/dict/subject.kv": {
+   "sha256": "c0df8ab48f1f4c87133947881836a9fda15953b01891b518cee2ab4ca0acb610",
+   "bytes": 410,
+   "tokens_est": 114
+  },
+  "qwr/bot/mod/assume.txt": {
+   "sha256": "ce5d5e3087100b4770995d639d9d9f41e141fa70a768ae1f8a944d0f29926a9a",
+   "bytes": 910,
+   "tokens_est": 253
+  },
+  "qwr/bot/mod/boot.txt": {
+   "sha256": "41786e211389ecb8587514036861817e5f320317ef96c201e8ee1bb8eca06232",
+   "bytes": 1435,
+   "tokens_est": 398
+  },
+  "qwr/bot/mod/branch.txt": {
+   "sha256": "353b2093a94bd16dd9b4ca180a12e88e14275285eaf71719406a92804d8e67f6",
+   "bytes": 800,
+   "tokens_est": 223
+  },
+  "qwr/bot/mod/check.txt": {
+   "sha256": "6026165d8c6ebc2adf93679872920f21a1b49c1450f04d773111f213b859d017",
+   "bytes": 1001,
+   "tokens_est": 277
+  },
+  "qwr/bot/mod/econ.txt": {
+   "sha256": "7b0eb65df250b738133d686baa41ce4038bf5afd5e649b009384db5c8997dfee",
+   "bytes": 1075,
+   "tokens_est": 299
+  },
+  "qwr/bot/mod/fix.txt": {
+   "sha256": "f7585cd4aab65d3f39fcb52c8251a4e23400b7a92b32d4d8bd293cf9798b4aee",
+   "bytes": 1043,
+   "tokens_est": 290
+  },
+  "qwr/bot/mod/intake.txt": {
+   "sha256": "230e48d072443360e91be17fb12a4eb96b541d6d5ee10f699c26b2ec230a84d9",
+   "bytes": 395,
+   "tokens_est": 109
+  },
+  "qwr/bot/mod/lazy.txt": {
+   "sha256": "6db185170c9c9702c97ca3a145e86eea9bcaece7b011d66dfb348c100839154e",
+   "bytes": 748,
+   "tokens_est": 207
+  },
+  "qwr/bot/mod/lever.txt": {
+   "sha256": "db2890a75f4647a8454854ee536b43f974405e49ae2f6f7c8986fdf7ccb25eab",
+   "bytes": 1194,
+   "tokens_est": 319
+  },
+  "qwr/bot/mod/life.txt": {
+   "sha256": "3dffe0df430b8167bc54262cc96f5a4415f2df37bf960b003b01800ec9670359",
+   "bytes": 1650,
+   "tokens_est": 459
+  },
+  "qwr/bot/mod/lock.txt": {
+   "sha256": "e8f015493f29395c1bb9c83d7c07f91d0121bb8fbe92b8d4239eaf5e4e85c6e7",
+   "bytes": 1973,
+   "tokens_est": 549
+  },
+  "qwr/bot/mod/needs.txt": {
+   "sha256": "86457944e7bd4a60afde82b1aa3b4a2099b90f4ef76f13829f92c65261129369",
+   "bytes": 865,
+   "tokens_est": 241
+  },
+  "qwr/bot/mod/push.txt": {
+   "sha256": "5a1ae2053349ceb8b2af6dd314dfe1c31c094424ab08eb759b853cce1400bf5a",
+   "bytes": 1110,
+   "tokens_est": 304
+  },
+  "qwr/bot/mod/report.txt": {
+   "sha256": "84515d0dd8e702de1a58b1b1e27da7c634eb3f0f9102a4c9d0d93982b6475ff8",
+   "bytes": 1164,
+   "tokens_est": 315
+  },
+  "qwr/bot/mod/seed.txt": {
+   "sha256": "573b2ba685ae584b40f80166abad979bd46236b875e19cc2892ca7d19c1a9a28",
+   "bytes": 515,
+   "tokens_est": 139
+  },
+  "qwr/bot/mod/state.txt": {
+   "sha256": "651bffbaf25c23ed8142ddb52cd3534474cb1ee50fc60ecdf48ee5de1a50798a",
+   "bytes": 1672,
+   "tokens_est": 465
+  },
+  "qwr/bot/mod/tang.txt": {
+   "sha256": "d2ec47c37fd23d05cd4479c25eb0b119323066c1411665f5f2a99f515de29850",
+   "bytes": 1469,
+   "tokens_est": 409
+  },
+  "qwr/bot/roles/AUD.txt": {
+   "sha256": "59fe76348b1f2950bf059ac76809e90a80831773c7216edad57abbaa9ad338d3",
+   "bytes": 1484,
+   "tokens_est": 413
+  },
+  "qwr/bot/roles/CHK.txt": {
+   "sha256": "c0849967326836a895401a3f9a902cc5ac08f2c72309cb8104600597fae9d0b8",
+   "bytes": 1574,
+   "tokens_est": 438
+  },
+  "qwr/bot/roles/EDT.txt": {
+   "sha256": "8301d6fb0cbd6ab13d2f09ca5ea866bbfefe2bee60f50a094730d64fd2d29b74",
+   "bytes": 1149,
+   "tokens_est": 317
+  },
+  "qwr/bot/roles/EUR.txt": {
+   "sha256": "43001fce98f409680c849ecd530de505194e2d96a68508d436d71c781fe733a5",
+   "bytes": 1512,
+   "tokens_est": 420
+  },
+  "qwr/bot/roles/IDE.txt": {
+   "sha256": "8ccee0a258fedf581c84f165739c31397af2ac43cb5cd743c579cb6d8c3c1bc1",
+   "bytes": 1673,
+   "tokens_est": 465
+  },
+  "qwr/bot/roles/LIT.txt": {
+   "sha256": "04f7415b8c3365381596174349f510d2257c1bc9adf6869cf433ad1e6a342ece",
+   "bytes": 1474,
+   "tokens_est": 410
+  },
+  "qwr/bot/roles/PLN.txt": {
+   "sha256": "b94878ff94d375a2f4a0543a4c645bbd090cdd6ad75e87852c58adc2c526b11a",
+   "bytes": 2135,
+   "tokens_est": 594
+  },
+  "qwr/bot/roles/SYN.txt": {
+   "sha256": "6f3a02a904d6d9b7551e8ed554202929c1539916f1908300763bbd073768f4d7",
+   "bytes": 1501,
+   "tokens_est": 417
+  },
+  "qwr/bot/roles/WRK.txt": {
+   "sha256": "683567884b9a61953b005565711e75fe57213283d82f65e948f05bc7ae0c0d6e",
+   "bytes": 1563,
+   "tokens_est": 435
+  }
+ }
+}

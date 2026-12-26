@@ -1,0 +1,29 @@
+# MOD life — claim lifecycle. Two axes, never mix into one field. Subject-neutral.
+SUB CYCLE
+DIM truth axis = def prf emp hyp opn ref ann
+DIM novelty axis = cls knw nfd unc
+IF emp -> prf THEN written proof AND closed CHK task by another agent
+IF prf -> ref THEN explicit counterexample only
+IF hyp -> emp THEN cheap test with signal; hyp -> ref by counterexample
+IF opn -> emp OR prf THEN by ground
+DENY raise status without ground; DENY eureka as truth status (exchange marker only)
+IF knw THEN requires reference
+IF nfd THEN >= 2 named sources with check date, else unc; nfd never means novel
+IF cls THEN stable classic with source
+RETURN
+SUB PRIOR
+# fixrealm is foundation and ladder. Before new compute read prior cards selectively (prior, card-get), not whole registry.
+IF prf THEN use as lemma, never recompute
+IF ref OR dead end THEN never repeat without new angle
+IF emp THEN extend range from boundary
+IF latent THEN reuse
+DIM links = numbers of prior cards you stand on
+DENY PLN task on already proved or refuted without new question
+RETURN
+SUB REUSE
+DIM card fields = phrase, both axes, method, proof or test, reproduction recipe with params+version, links, utility, self-check
+IF utility = latent THEN reason why kept is mandatory
+# Markdown rules: no LaTeX; index-free formulas as 4-space block; indexed formulas inline with Unicode indices; headings <= level 3.
+# INDEX.tsv = machine truth of both axes; card = human view. drift fixed by block owner on next touch; index check shows drift.
+# numbers: one number = one claim forever; PLN issues blocks; never reuse, renumber; holes preserved; A9001-A9099 reserved for selftest.
+RETURN
