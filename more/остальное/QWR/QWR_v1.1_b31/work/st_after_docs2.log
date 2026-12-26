@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/arena/tenants/2130ac0b-71ce-40f5-87c8-f0a911ed143b/sessions/ca84b93d-b772-54f8-bc13-4c7b288115ce/workspace/QWR_v1.1/qwr/bot/bin/qwr.py", line 4439, in <module>
+    main()
+  File "/tmp/arena/tenants/2130ac0b-71ce-40f5-87c8-f0a911ed143b/sessions/ca84b93d-b772-54f8-bc13-4c7b288115ce/workspace/QWR_v1.1/qwr/bot/bin/qwr.py", line 4436, in main
+    sys.exit(fn(a))
+             ^^^^^
+  File "/tmp/arena/tenants/2130ac0b-71ce-40f5-87c8-f0a911ed143b/sessions/ca84b93d-b772-54f8-bc13-4c7b288115ce/workspace/QWR_v1.1/qwr/bot/bin/qwr.py", line 3946, in cmd_selftest
+    os.remove(os.path.join(mdir, pnames[-1]))
+                                 ~~~~~~^^^^
+IndexError: list index out of range
